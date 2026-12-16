@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="docx-page-size" content="A4">
+<title>华为 eNSP 网络学习指南：理论 + 实验分阶段教程</title>
+<style>
+:root {
+  --ff-body: "Microsoft YaHei", "PingFang SC", sans-serif;
+  --ff-heading: "Microsoft YaHei", "SimHei", sans-serif;
+  --ff-mono: "Consolas", "Courier New", monospace;
+  --fs-cover-title: 33pt;
+  --fs-cover-sub: 14pt;
+  --fs-cover-kicker: 10pt;
+  --fs-cover-meta: 10.5pt;
+  --fs-h1: 19pt;
+  --fs-h2: 14pt;
+  --fs-h3: 12pt;
+  --fs-body: 12pt;
+  --fs-tldr: 11.5pt;
+  --fs-table: 10.5pt;
+  --fs-table-head: 10.5pt;
+  --fs-caption: 10pt;
+  --fs-code: 9.5pt;
+  --fs-code-label: 9.5pt;
+  --fs-code-inline: 10.5pt;
+  --fs-small: 10pt;
+  --fs-toc: 11.5pt;
+  --fs-toc-sub: 10.5pt;
+  --fs-footer: 10pt;
+  --lh-body: 1.75;
+  --lh-heading: 1.35;
+  --lh-code: 1.5;
+  --lh-table: 1.45;
+  --lh-toc: 1.75;
+  --lh-tldr: 1.6;
+  --fw-bold: 700;
+  --fw-normal: 400;
+  --color-primary: #2F4F7F;
+  --color-accent: #0B7285;
+  --color-text: #1F2328;
+  --color-muted: #5B6570;
+  --color-border: #D5DBE3;
+  --color-bg: #FFFFFF;
+  --color-code-bg: #F5F7FA;
+  --color-code-text: #1F2A37;
+  --color-code-bar: #0B7285;
+  --color-code-label: #0B7285;
+  --color-inline-bg: #EDF1F5;
+  --color-callout-bg: #EEF3F8;
+  --color-warn-bg: #FBF2E6;
+  --color-warn-border: #C2761A;
+  --color-table-head: #E8EEF5;
+  --color-tldr-bg: #F6F9FC;
+  --color-cover-ink: #16202B;
+  --color-cover-sub: #33475B;
+  --color-cover-muted: #56687A;
+  --color-cover-kicker: #0B7285;
+  --color-toc-sub: #4B5A6B;
+  --color-footer: #6B7682;
+  --color-transparent: transparent;
+  --bw-hair: 0.5pt;
+  --bw-h1: 1pt;
+  --bw-code-bar: 2.5pt;
+  --bw-border: 0.75pt;
+  --bw-accent: 3pt;
+  --spacing-paragraph: 0.45em;
+  --spacing-section: 1.8em;
+  --spacing-block: 0.7em;
+  --spacing-h2-top: 1.5em;
+  --spacing-h3-top: 1em;
+  --spacing-caption: 0.35em;
+  --indent-body: 2em;
+  --padding-code: 7pt 10pt;
+  --padding-cell: 4pt 6pt;
+  --padding-callout: 7pt 10pt;
+  --padding-tldr: 10pt 12pt;
+  --padding-h1-bottom: 5pt;
+  --padding-inline: 0 2pt;
+  --padding-zero: 0;
+  --page-content-width: 15.8cm;
+  --w-full: 100%;
+  --toc-sub-indent: 1.6em;
+  --cover-top: 5.4cm;
+  --cover-gap: 16pt;
+  --cover-meta-gap: 4pt;
+  --item-gap: 0.25em;
+  --ls-kicker: 1.5pt;
+  --ls-title: 0.5pt;
+  --radius-code: 2pt;
+  --radius-inline: 2pt;
+  --zero: 0;
+}
+@page {
+  margin: 2.4cm 2.3cm 2.3cm 2.4cm;
+  @bottom-center {
+    content: counter(page);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-footer);
+    color: var(--color-footer);
+  }
+}
+@page cover {
+  margin: 2.4cm 2.3cm 2.3cm 2.4cm;
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+section[role="cover"] { page: cover; }
+body {
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  line-height: var(--lh-body);
+  text-align: justify;
+  text-indent: var(--indent-body);
+  margin-top: 0;
+  margin-bottom: var(--spacing-paragraph);
+}
+/* ---------- cover ---------- */
+p.cover-bg {
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+  text-align: center;
+  line-height: var(--lh-heading);
+}
+p.cover-kicker {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-cover-kicker);
+  font-weight: var(--fw-bold);
+  color: var(--color-cover-kicker);
+  letter-spacing: var(--ls-kicker);
+  line-height: var(--lh-heading);
+  text-align: left;
+  text-indent: 0;
+  margin-top: var(--cover-top);
+  margin-bottom: var(--cover-gap);
+}
+p.cover-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-title);
+  font-weight: var(--fw-bold);
+  color: var(--color-cover-ink);
+  letter-spacing: var(--ls-title);
+  line-height: var(--lh-heading);
+  text-align: left;
+  text-indent: 0;
+  margin-top: 0;
+  margin-bottom: var(--cover-gap);
+}
+p.cover-sub {
+  font-family: var(--ff-body);
+  font-size: var(--fs-cover-sub);
+  font-weight: var(--fw-normal);
+  color: var(--color-cover-sub);
+  line-height: var(--lh-heading);
+  text-align: left;
+  text-indent: 0;
+  margin-top: 0;
+  margin-bottom: var(--cover-gap);
+}
+p.cover-meta {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-cover-meta);
+  font-weight: var(--fw-normal);
+  color: var(--color-cover-muted);
+  line-height: var(--lh-heading);
+  text-align: left;
+  text-indent: 0;
+  margin-top: 0;
+  margin-bottom: var(--cover-meta-gap);
+}
+/* ---------- toc ---------- */
+nav.doc-toc {
+  font-family: var(--ff-body);
+}
+.toc-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  text-align: left;
+  text-indent: 0;
+  margin-top: 0;
+  margin-bottom: var(--spacing-section);
+  padding-bottom: var(--padding-h1-bottom);
+  border-bottom: var(--bw-h1) solid var(--color-border);
+}
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
+.toc-list {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.toc-list > li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-toc);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-toc);
+  text-align: left;
+  text-indent: 0;
+  margin-top: var(--item-gap);
+}
+.toc-list > li > a {
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+}
+.toc-list > li > ol {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.toc-list > li > ol > li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-toc-sub);
+  font-weight: var(--fw-normal);
+  color: var(--color-toc-sub);
+  line-height: var(--lh-toc);
+  text-align: left;
+  text-indent: 0;
+  margin-left: var(--toc-sub-indent);
+}
+.toc-list a {
+  text-decoration: none;
+  color: inherit;
+}
+/* ---------- headings ---------- */
+h1 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  text-align: left;
+  text-indent: 0;
+  margin-top: var(--spacing-section);
+  margin-bottom: var(--spacing-block);
+  padding-bottom: var(--padding-h1-bottom);
+  border-bottom: var(--bw-h1) solid var(--color-border);
+}
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  text-align: left;
+  text-indent: 0;
+  margin-top: var(--spacing-h2-top);
+  margin-bottom: var(--spacing-block);
+}
+h3 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  color: var(--color-accent);
+  line-height: var(--lh-heading);
+  text-align: left;
+  text-indent: 0;
+  margin-top: var(--spacing-h3-top);
+  margin-bottom: var(--spacing-block);
+}
+/* ---------- lists ---------- */
+ul, ol {
+  margin-top: var(--spacing-paragraph);
+  margin-bottom: var(--spacing-block);
+}
+li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  line-height: var(--lh-body);
+  text-align: left;
+  text-indent: 0;
+  margin-bottom: var(--item-gap);
+}
+/* ---------- code ---------- */
+pre {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-code);
+  font-weight: var(--fw-normal);
+  color: var(--color-code-text);
+  line-height: var(--lh-code);
+  background: var(--color-code-bg);
+  border: var(--bw-hair) solid var(--color-border);
+  border-left: var(--bw-code-bar) solid var(--color-code-bar);
+  border-radius: var(--radius-code);
+  padding: var(--padding-code);
+  white-space: pre-wrap;
+  text-align: left;
+  text-indent: 0;
+  margin-top: 0;
+  margin-bottom: var(--spacing-block);
+}
+pre code {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-code);
+  color: var(--color-code-text);
+  background: var(--color-code-bg);
+  border: none;
+  border-radius: var(--zero);
+  padding: var(--padding-zero);
+  white-space: pre-wrap;
+  line-height: var(--lh-code);
+}
+code {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-code-inline);
+  color: var(--color-code-text);
+  background: var(--color-inline-bg);
+  border-radius: var(--radius-inline);
+  padding: var(--padding-inline);
+}
+p.code-label {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-code-label);
+  font-weight: var(--fw-bold);
+  color: var(--color-code-label);
+  line-height: var(--lh-heading);
+  text-align: left;
+  text-indent: 0;
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--cover-meta-gap);
+}
+/* ---------- tables ---------- */
+table {
+  width: var(--w-full);
+  border-collapse: collapse;
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--spacing-block);
+  font-family: var(--ff-body);
+  font-size: var(--fs-table);
+  color: var(--color-text);
+}
+caption {
+  caption-side: top;
+  font-family: var(--ff-body);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+  color: var(--color-muted);
+  text-align: left;
+  text-indent: 0;
+  padding-bottom: var(--spacing-caption);
+}
+th {
+  font-family: var(--ff-body);
+  font-size: var(--fs-table-head);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  background: var(--color-table-head);
+  border: var(--bw-hair) solid var(--color-border);
+  padding: var(--padding-cell);
+  text-align: left;
+  line-height: var(--lh-table);
+  vertical-align: top;
+}
+td {
+  font-family: var(--ff-body);
+  font-size: var(--fs-table);
+  font-weight: var(--fw-normal);
+  color: var(--color-text);
+  border: var(--bw-hair) solid var(--color-border);
+  padding: var(--padding-cell);
+  text-align: left;
+  line-height: var(--lh-table);
+  vertical-align: top;
+  text-indent: 0;
+}
+table.tldr-card {
+  margin-top: 0;
+  margin-bottom: var(--spacing-block);
+}
+table.tldr-card td {
+  background: var(--color-tldr-bg);
+  border: var(--bw-border) solid var(--color-border);
+  border-top: var(--bw-accent) solid var(--color-primary);
+  padding: var(--padding-tldr);
+}
+p.tldr-head {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-tldr);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  text-align: left;
+  text-indent: 0;
+  margin-top: 0;
+  margin-bottom: var(--item-gap);
+}
+ul.tldr-list {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+ul.tldr-list li {
+  font-size: var(--fs-tldr);
+  line-height: var(--lh-tldr);
+  margin-bottom: var(--item-gap);
+}
+/* ---------- callout ---------- */
+p.note {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  border-left: var(--bw-accent) solid var(--color-accent);
+  background: var(--color-callout-bg);
+  padding: var(--padding-callout);
+  text-align: justify;
+  text-indent: 0;
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--spacing-block);
+}
+p.warn {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  border-left: var(--bw-accent) solid var(--color-warn-border);
+  background: var(--color-warn-bg);
+  padding: var(--padding-callout);
+  text-align: justify;
+  text-indent: 0;
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--spacing-block);
+}
+p.end-note {
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  line-height: var(--lh-body);
+  text-align: left;
+  text-indent: 0;
+  border-top: var(--bw-hair) solid var(--color-border);
+  padding-top: var(--spacing-block);
+  margin-top: var(--spacing-section);
+}
+</style>
+
+<style id="web-view-overrides">
+html { background: #eef2f7; -webkit-text-size-adjust: 100%; }
+@media screen {
+  body {
+    box-sizing: content-box;
+    margin: 28px auto;
+    padding: 30px 30px 26px;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(16, 32, 56, .05), 0 16px 48px rgba(16, 32, 56, .10);
+  }
+  /* cover: full-bleed background image with the text overlaid, like the printed cover */
+  body > section[role="cover"]:first-of-type {
+    position: relative;
+    padding: 78px 48px 48px;
+    min-height: 760px;
+    margin-bottom: 36px;
+    border-radius: 8px;
+    background: #fbfcfd url("assets/cover.png") center bottom / cover no-repeat;
+  }
+  body > section[role="cover"]:first-of-type p.cover-bg { display: none; }
+  body > section[role="cover"]:first-of-type p.cover-kicker { margin-top: 0; }
+}
+@media screen and (max-width: 760px) {
+  body { max-width: none; margin: 10px; padding: 18px 14px 16px; border-radius: 8px; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  pre { overflow-x: auto; }
+  body > section[role="cover"]:first-of-type { min-height: 0; padding: 40px 24px 240px; }
+}
+
+/* ---- site navigation (web viewing only) ---- */
+.back-home {
+  position: fixed; top: 16px; right: 18px; z-index: 9999;
+  font: 500 13px/1 "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #2F4F7F; background: #fff; border: 1px solid #cfd8e3;
+  padding: 9px 14px; border-radius: 999px; text-decoration: none;
+  box-shadow: 0 4px 14px rgba(16, 32, 56, .14);
+}
+.back-home:hover { background: #EEF3F8; border-color: #2F4F7F; }
+@media print { .back-home { display: none !important; } }
+</style>
+</head>
+<body>
+<a class="back-home" href="../index.html">← 资料库首页</a>
+<section role="cover">
+<p class="cover-bg" data-cover-light="1"><img src="assets/cover.png" alt="封面" width="768" height="940"></p>
+<p class="cover-kicker">HUAWEI eNSP · 理论与实验结合</p>
+<p class="cover-title">华为 eNSP<br>网络学习指南</p>
+<p class="cover-sub">理论 + 实验分阶段教程：从第一次 ping 到小型企业网</p>
+<p class="cover-meta">适用设备：AR2220 / S5700 · VRP 命令体系 · eNSP V100R003C00 系列</p>
+<p class="cover-meta">路线：6 个阶段 · 8 周 · 每阶段 1 个必做实验 + 1 张验收表</p>
+</section>
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+<p class="toc-title">目录</p>
+<ol class="toc-list">
+<li><a href="#ch-1">第 1 章 学习路线与使用方法</a>
+<ol>
+<li><a href="#ch-1-1">1.1 六阶段路线总览</a></li>
+<li><a href="#ch-1-2">1.2 每个知识点的学习闭环</a></li>
+<li><a href="#ch-1-3">1.3 排错只按一个顺序</a></li>
+<li><a href="#ch-1-4">1.4 八周节奏安排</a></li>
+</ol>
+</li>
+<li><a href="#ch-2">第 2 章 阶段 0：环境准备与第一次 ping</a>
+<ol>
+<li><a href="#ch-2-1">2.1 阶段目标</a></li>
+<li><a href="#ch-2-2">2.2 安装顺序与版本选择</a></li>
+<li><a href="#ch-2-3">2.3 安装与首次启动</a></li>
+<li><a href="#ch-2-4">2.4 常见启动故障与处理</a></li>
+<li><a href="#ch-2-5">2.5 必做实验 0：两个网段互通</a></li>
+<li><a href="#ch-2-6">2.6 破坏性验证与验收</a></li>
+</ol>
+</li>
+<li><a href="#ch-3">第 3 章 阶段 1：网络基础——分层、IP 与 ARP</a>
+<ol>
+<li><a href="#ch-3-1">3.1 阶段目标</a></li>
+<li><a href="#ch-3-2">3.2 分层模型：每层只管一件事</a></li>
+<li><a href="#ch-3-3">3.3 IP 地址、掩码与网关</a></li>
+<li><a href="#ch-3-4">3.4 ARP：把 IP 地址换成 MAC 地址</a></li>
+<li><a href="#ch-3-5">3.5 必做实验 1：掩码决定转发路径</a></li>
+<li><a href="#ch-3-6">3.6 常见误区与验收</a></li>
+</ol>
+</li>
+<li><a href="#ch-4">第 4 章 阶段 2：交换技术——VLAN、Trunk 与 STP</a>
+<ol>
+<li><a href="#ch-4-1">4.1 阶段目标</a></li>
+<li><a href="#ch-4-2">4.2 为什么需要 VLAN</a></li>
+<li><a href="#ch-4-3">4.3 STP：有环才有 STP</a></li>
+<li><a href="#ch-4-4">4.4 Eth-Trunk：把多条链路捆成一条</a></li>
+<li><a href="#ch-4-5">4.5 必做实验 2：跨交换机 VLAN 与 Trunk</a></li>
+<li><a href="#ch-4-6">4.6 进阶观察：STP 阻塞与链路聚合</a></li>
+<li><a href="#ch-4-7">4.7 破坏性验证</a></li>
+<li><a href="#ch-4-8">4.8 阶段验收</a></li>
+</ol>
+</li>
+<li><a href="#ch-5">第 5 章 阶段 3：路由技术——静态路由与 OSPF</a>
+<ol>
+<li><a href="#ch-5-1">5.1 阶段目标</a></li>
+<li><a href="#ch-5-2">5.2 路由表：路由器怎么选路</a></li>
+<li><a href="#ch-5-3">5.3 静态路由与默认路由</a></li>
+<li><a href="#ch-5-4">5.4 RIP 与 OSPF</a></li>
+<li><a href="#ch-5-5">5.5 必做实验 3：三台路由器串联</a></li>
+<li><a href="#ch-5-6">5.6 破坏性验证与验收</a></li>
+</ol>
+</li>
+<li><a href="#ch-6">第 6 章 阶段 4：网关、DHCP 与安全</a>
+<ol>
+<li><a href="#ch-6-1">6.1 阶段目标</a></li>
+<li><a href="#ch-6-2">6.2 跨 VLAN 互通的两种做法</a></li>
+<li><a href="#ch-6-3">6.3 单臂路由的关键配置</a></li>
+<li><a href="#ch-6-4">6.4 DHCP：自动分配地址</a></li>
+<li><a href="#ch-6-5">6.5 ACL：包过滤</a></li>
+<li><a href="#ch-6-6">6.6 NAT：让私网访问公网</a></li>
+<li><a href="#ch-6-7">6.7 必做实验 4A：单臂路由与 DHCP</a></li>
+<li><a href="#ch-6-8">6.8 必做实验 4B：ACL、Easy IP 与 NAT Server</a></li>
+<li><a href="#ch-6-9">6.9 破坏性验证与验收</a></li>
+</ol>
+</li>
+<li><a href="#ch-7">第 7 章 阶段 5：综合实战——小型企业网</a>
+<ol>
+<li><a href="#ch-7-1">7.1 需求与验收标准</a></li>
+<li><a href="#ch-7-2">7.2 网络拓扑与地址规划</a></li>
+<li><a href="#ch-7-3">7.3 配置步骤</a></li>
+<li><a href="#ch-7-4">7.4 端到端验收</a></li>
+<li><a href="#ch-7-5">7.5 独立复现与思考题</a></li>
+</ol>
+</li>
+<li><a href="#ch-8">第 8 章 阶段 6：排错方法与故障演练</a>
+<ol>
+<li><a href="#ch-8-1">8.1 排错三原则</a></li>
+<li><a href="#ch-8-2">8.2 八个故障注入演练</a></li>
+<li><a href="#ch-8-3">8.3 排错十问检查清单</a></li>
+<li><a href="#ch-8-4">8.4 结课之后学什么</a></li>
+</ol>
+</li>
+<li><a href="#app-a">附录 A 常用命令速查</a>
+</li>
+<li><a href="#app-b">附录 B 全书验收总表</a>
+</li>
+<li><a href="#app-c">附录 C 术语表</a>
+</li>
+</ol>
+</nav>
+</section>
+<section role="body" data-page-restart="1">
+<div class="lead">
+<table class="tldr-card">
+<tbody>
+<tr><td>
+<p class="tldr-head">TL;DR · 先看这四条</p>
+<ul class="tldr-list">
+<li><strong>六个阶段一条线：</strong>环境准备 → 网络基础 → 交换 → 路由 → 网关与安全 → 综合排错。</li>
+<li><strong>每个知识点走同一个闭环：</strong>讲原理 → 做实验 → 故意改坏 → 定位修复 → 写回日志。</li>
+<li><strong>命令按 eNSP 的 AR2220 与 S5700 给出：</strong>VRP 命令体系，可直接照抄照敲。</li>
+<li><strong>八周走完：</strong>每周 2 次理论（各 40 分钟）+ 1 次 2 小时实验 + 20 分钟复盘。</li>
+</ul>
+</td></tr>
+</tbody>
+</table>
+<p><strong>适用对象与前置条件：</strong>本手册面向零基础或只背过概念的学习者，目标是结课时能独立完成小型企业网的规划、配置与排错（VLAN 隔离、跨网段互通、DHCP、OSPF、ACL、NAT）。前置条件只有三条：一台 Windows 10/11 电脑、BIOS 已开启虚拟化（Intel VT-x / AMD-V）、预留 10GB 以上磁盘空间。配套拓扑与命令基于 eNSP V100R003C00 系列、AR2220 与 S5700，其他版本的现象与回显可能略有差异，以设备实际输出为准。</p>
+</div>
+
+<div class="chapter">
+<h1 id="ch-1">第 1 章 学习路线与使用方法</h1>
+<p>网络学习最常见的误区，是"先看完视频再上机"。这门技术是手上功夫：配置、现象、排错三者必须绑在一起练。本章先给出全书的路线图和使用方法，后面每一章都按同一结构展开：目标 → 原理 → 必做实验 → 破坏性验证 → 验收。</p>
+
+<h2 id="ch-1-1">1.1 六阶段路线总览</h2>
+<p>六个阶段按知识依赖排列：不懂 IP 与掩码就配不了路由，不懂 VLAN 就理解不了单臂路由。每个阶段只安排一个必做实验，实验做完并通过验收，再进入下一阶段，不跳步、不贪多。</p>
+<table>
+<caption>表 1-1 六阶段路线总览</caption>
+<thead>
+<tr><th>阶段</th><th>主题</th><th>核心内容</th><th>必做实验</th><th>建议周次</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>环境准备</td><td>eNSP 安装与启动排障</td><td>实验 0：两个网段互通</td><td>第 1 周</td></tr>
+<tr><td>1</td><td>网络基础</td><td>分层、IP、掩码、ARP</td><td>实验 1：掩码决定转发路径</td><td>第 2 周</td></tr>
+<tr><td>2</td><td>交换技术</td><td>VLAN、Access、Trunk、STP、Eth-Trunk</td><td>实验 2：跨交换机 VLAN</td><td>第 3–4 周</td></tr>
+<tr><td>3</td><td>路由技术</td><td>路由表、静态路由、RIP、OSPF</td><td>实验 3：三台路由器串联</td><td>第 5–6 周</td></tr>
+<tr><td>4</td><td>网关与安全</td><td>单臂路由、Vlanif、DHCP、ACL、NAT</td><td>实验 4A / 4B</td><td>第 7 周</td></tr>
+<tr><td>5</td><td>综合实战</td><td>VLAN + OSPF + ACL + NAT + DHCP</td><td>实验 5：小型企业网</td><td>第 8 周</td></tr>
+<tr><td>6</td><td>排错演练</td><td>分层定位与故障注入</td><td>8 个故障逐个定位</td><td>第 8 周</td></tr>
+</tbody>
+</table>
+<p>阶段 0 与阶段 1 可以合并到第一周完成；阶段 2 与阶段 3 是全书的两根支柱，各留两周。阶段 4 的 ACL 与 NAT 命令较多，但都建立在"包从哪个接口进、从哪个接口出"这一个问题上，实验 4A 与 4B 分开做，不要合并成一个大实验。</p>
+
+<h2 id="ch-1-2">1.2 每个知识点的学习闭环</h2>
+<p>看完讲解不等于学会。每个知识点都按图 1-1 的六步走一遍，其中"故意改坏"这一步最关键——能预测改错后的现象，才算真正掌握。</p>
+<div data-flowchart data-width="540" data-height="190">
+  <div data-node="s1" data-shape="flowChartProcess" data-x="0" data-y="0" data-w="150" data-h="48">1 讲清原理</div>
+  <div data-node="s2" data-shape="flowChartProcess" data-x="195" data-y="0" data-w="150" data-h="48">2 画出拓扑</div>
+  <div data-node="s3" data-shape="flowChartProcess" data-x="390" data-y="0" data-w="150" data-h="48">3 配置并验证</div>
+  <div data-node="s4" data-shape="flowChartProcess" data-x="390" data-y="130" data-w="150" data-h="48">4 故意改坏</div>
+  <div data-node="s5" data-shape="flowChartProcess" data-x="195" data-y="130" data-w="150" data-h="48">5 定位修复</div>
+  <div data-node="s6" data-shape="flowChartProcess" data-x="0" data-y="130" data-w="150" data-h="48">6 写入日志</div>
+  <div data-edge data-from="s1" data-to="s2"></div>
+  <div data-edge data-from="s2" data-to="s3"></div>
+  <div data-edge data-from="s3" data-to="s4"></div>
+  <div data-edge data-from="s4" data-to="s5"></div>
+  <div data-edge data-from="s5" data-to="s6"></div>
+  <div data-edge data-from="s6" data-to="s1" data-label="下一知识点"></div>
+</div>
+<p>对每个知识点，先逼自己用三句话讲清：第一，它解决什么问题；第二，关键机制是什么（哪个字段、哪张表、哪次交互）；第三，配置错一处会看到什么现象。讲不出第三句，就回到实验里把配置改坏一次再讲。</p>
+<p>实验日志只记三列：拓扑与地址规划、失败现象与报错原文、修复命令与根因。不要整段复制配置——复制不会形成记忆，排错记录才会。日志模板如表 1-2，每做完一个实验填一行。</p>
+<table>
+<caption>表 1-2 实验日志模板（含示例）</caption>
+<thead>
+<tr><th>日期 / 阶段</th><th>拓扑与地址规划</th><th>失败现象或报错原文</th><th>修复命令</th><th>根因一句话</th></tr>
+</thead>
+<tbody>
+<tr><td>第 3 周 / 阶段 2</td><td>S1—S2 Trunk；PC1 与 PC3 在 VLAN 10</td><td>PC1 ping PC3 不通，同交换机内正常</td><td>port trunk allow-pass vlan 10 20</td><td>Trunk 默认只放行 VLAN 1，未显式放行 VLAN 10</td></tr>
+<tr><td>（待填）</td><td>（待填）</td><td>（待填）</td><td>（待填）</td><td>（待填）</td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-1-3">1.3 排错只按一个顺序</h2>
+<p>排错最怕东改一下、西改一下。网络是分层的，排错也必须按层走：先确认物理与接口，再确认二层，然后三层，最后才是策略。每层都用 <code>display</code> 命令拿到证据，一次只改一个变量。</p>
+<div data-flowchart data-width="600" data-height="72">
+  <div data-node="l1" data-shape="flowChartProcess" data-x="0" data-y="6" data-w="130" data-h="56">① 物理与接口</div>
+  <div data-node="l2" data-shape="flowChartProcess" data-x="158" data-y="6" data-w="130" data-h="56">② 二层 VLAN</div>
+  <div data-node="l3" data-shape="flowChartProcess" data-x="316" data-y="6" data-w="130" data-h="56">③ 三层地址路由</div>
+  <div data-node="l4" data-shape="flowChartProcess" data-x="474" data-y="6" data-w="126" data-h="56">④ 策略 ACL/NAT</div>
+  <div data-edge data-from="l1" data-to="l2"></div>
+  <div data-edge data-from="l2" data-to="l3"></div>
+  <div data-edge data-from="l3" data-to="l4"></div>
+</div>
+<p>举例：PC ping 不通网关，先看接口是否 up、VLAN 是否划对，而不是先去查 NAT。只要下层没通，上层的配置再漂亮也没有意义。各层要看的证据如表 1-3。</p>
+<table>
+<caption>表 1-3 四层排错与常用证据</caption>
+<thead>
+<tr><th>层次</th><th>先确认什么</th><th>在哪看 / 用什么命令</th></tr>
+</thead>
+<tbody>
+<tr><td>物理与接口</td><td>线缆是否连对，接口是否 up</td><td>设备 <code>display ip interface brief</code>；PC <code>ipconfig</code></td></tr>
+<tr><td>二层</td><td>端口链路类型与 VLAN，Trunk 是否放行</td><td><code>display vlan</code>、<code>display port vlan</code></td></tr>
+<tr><td>三层</td><td>地址、掩码、网关，去程与回程路由</td><td><code>display ip routing-table</code>、<code>display arp</code></td></tr>
+<tr><td>策略</td><td>ACL 是否误拦，NAT 是否转换</td><td><code>display acl 3000</code>、<code>display nat session all</code></td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-1-4">1.4 八周节奏安排</h2>
+<p>节奏比时长更重要。下面这张表可以直接照排：每周两次理论各 40 分钟，一次实验连续 2 小时，最后 20 分钟复盘并补全实验日志。</p>
+<table>
+<caption>表 1-4 八周学习节奏</caption>
+<thead>
+<tr><th>周次</th><th>理论（2 × 40 分钟）</th><th>实验（1 × 2 小时）</th><th>复盘（20 分钟）</th></tr>
+</thead>
+<tbody>
+<tr><td>第 1 周</td><td>第 2 章 环境准备</td><td>实验 0：两个网段互通</td><td>整理常见故障表</td></tr>
+<tr><td>第 2 周</td><td>第 3 章 分层、IP、掩码、ARP</td><td>实验 1：掩码实验</td><td>手算 4 道子网题</td></tr>
+<tr><td>第 3 周</td><td>第 4 章 VLAN、Access、Trunk</td><td>实验 2：跨交换机 VLAN</td><td>写出 3 种不通场景</td></tr>
+<tr><td>第 4 周</td><td>第 4 章 STP、Eth-Trunk</td><td>观察 STP 阻塞与链路聚合</td><td>解释 ALTE 的成因</td></tr>
+<tr><td>第 5 周</td><td>第 5 章 路由表、静态路由</td><td>实验 3 任务 A：静态路由</td><td>画出 R1 路由表</td></tr>
+<tr><td>第 6 周</td><td>第 5 章 RIP 与 OSPF</td><td>实验 3 任务 B：OSPF</td><td>对比两种方式</td></tr>
+<tr><td>第 7 周</td><td>第 6 章 单臂路由、DHCP、ACL、NAT</td><td>实验 4A 与 4B</td><td>整理 ACL 顺序规则</td></tr>
+<tr><td>第 8 周</td><td>第 7–8 章 综合与排错</td><td>实验 5 + 8 个故障注入</td><td>独立复现整网</td></tr>
+</tbody>
+</table>
+<p>如果某周的实验没通过验收，不要往后赶进度。后面的章节会反复用到前一阶段的能力：单臂路由要用 VLAN 与 Trunk，NAT 的 ACL 要用地址规划与路由表，综合实战更是把前面所有内容串在一起。</p>
+</div>
+<div class="chapter">
+<h1 id="ch-2">第 2 章 阶段 0：环境准备与第一次 ping</h1>
+<p>很多人学网络卡在第一步：软件装不上、设备起不来。这一章不追求复杂的网络知识，只解决两件事——把 eNSP 环境装稳，并用一台路由器和两台 PC 跑通第一次跨网段 ping。环境通了，后面的实验才有意义。</p>
+
+<h2 id="ch-2-1">2.1 阶段目标</h2>
+<p>完成本阶段后，你应当能做到三件事：独立完成 eNSP 三件套的安装与启动；说清每个组件的作用（VirtualBox、WinPcap、eNSP 各自负责什么）；在拓扑中让两个不同网段的 PC 互相 ping 通。</p>
+<ul>
+<li>能启动 AR2220 与 S5700，看到命令行提示符；</li>
+<li>能解释接口 up/up 的含义并读懂 <code>display ip interface brief</code>；</li>
+<li>跑通实验 0，并说明 ping 通靠的是哪张表、哪条路由。</li>
+</ul>
+
+<h2 id="ch-2-2">2.2 安装顺序与版本选择</h2>
+<p>eNSP 只是图形前端，路由器与交换机实际运行在 VirtualBox 的虚拟机里，WinPcap 负责抓包支持。三者版本必须搭配，尤其是 VirtualBox——这是启动失败的头号原因。</p>
+<table>
+<caption>表 2-1 组件、作用与版本建议</caption>
+<thead>
+<tr><th>组件</th><th>作用</th><th>建议版本</th><th>注意点</th></tr>
+</thead>
+<tbody>
+<tr><td>VirtualBox</td><td>承载 AR2220、S5700 等设备虚拟机</td><td>5.2.x（如 5.2.44）</td><td>不要装 6.x / 7.x，新版常导致设备起不来；装完确认 Host-Only 网卡存在</td></tr>
+<tr><td>WinPcap</td><td>抓包驱动，支持设备抓包</td><td>4.1.3</td><td>按 eNSP 安装说明安装，不要用不兼容的替代驱动</td></tr>
+<tr><td>eNSP</td><td>拓扑绘制与设备配置入口</td><td>V100R003C00 系列</td><td>从华为官网下载；安装路径只用英文和数字</td></tr>
+<tr><td>Wireshark（可选）</td><td>分析抓到的报文</td><td>3.x 任意稳定版</td><td>只做分析用，不装也不影响做实验</td></tr>
+</tbody>
+</table>
+<p class="warn">安装顺序：VirtualBox → WinPcap → eNSP → 重启电脑 → 右键"以管理员身份运行"eNSP。顺序颠倒或权限不足，是后续绝大多数启动错误（如错误代码 40、虚拟机创建失败）的根源。安装 VirtualBox 前还要确认 Hyper-V 与"内核隔离 / 内存完整性"已关闭，否则虚拟化会冲突。</p>
+<p>版本会更新，具体安装包以华为官网 eNSP 下载页的说明为准。本手册统一以 eNSP V100R003C00 系列 + VirtualBox 5.2.x 为例，这个组合在 Windows 10/11 上最稳定。</p>
+
+<h2 id="ch-2-3">2.3 安装与首次启动</h2>
+<p>按下面的顺序操作，每一步做完再进入下一步：</p>
+<ol>
+<li>安装 VirtualBox 5.2.x，打开"网络"确认出现 VirtualBox Host-Only Ethernet Adapter；</li>
+<li>安装 WinPcap 4.1.3，安装过程中保留驱动自启动选项；</li>
+<li>安装 eNSP V100R003C00 系列，路径中不要出现中文和空格；</li>
+<li>重启电脑，右键 eNSP 选择"以管理员身份运行"；</li>
+<li>首次进入后，在菜单"工具 → 注册设备"中勾选 AR_Base、S5700 等模板并注册；</li>
+<li>拖入一台 AR2220 并启动，能进入命令行提示符即表示环境就绪。</li>
+</ol>
+<p>首次启动 AR2220 可能等待 1–3 分钟，这是虚拟机初始化，不是卡死。启动完成后建议先执行 <code>display version</code> 确认设备已正常进入 VRP 系统视图。</p>
+
+<h2 id="ch-2-4">2.4 常见启动故障与处理</h2>
+<table>
+<caption>表 2-2 eNSP 常见启动故障速查</caption>
+<thead>
+<tr><th>现象</th><th>常见原因</th><th>处理步骤</th></tr>
+</thead>
+<tbody>
+<tr><td>启动 AR 报"错误代码 40"</td><td>VirtualBox 版本不匹配，或设备模板未注册</td><td>换 5.2.x；以管理员运行 eNSP；"工具 → 注册设备"重新注册；确认 Host-Only 网卡已启用</td></tr>
+<tr><td>提示无法创建虚拟机 / 错误代码 5</td><td>BIOS 虚拟化未开启，Hyper-V 冲突，或权限不足</td><td>开机进 BIOS 开启 VT-x / AMD-V；关闭 Hyper-V 与内存完整性；管理员运行</td></tr>
+<tr><td>设备一直显示启动中</td><td>首次启动较慢，或镜像被安全软件拦截</td><td>等待 1–3 分钟；将 eNSP 与 VirtualBox 目录加入杀毒白名单</td></tr>
+<tr><td>抓包列表为空</td><td>WinPcap 未装好，或未以管理员运行</td><td>重装 WinPcap；以管理员身份运行 eNSP 后再试</td></tr>
+<tr><td>拓扑能启动，但 PC ping 不通</td><td>PC 地址、掩码、网关漏填或修改后没点"应用"</td><td>核对 PC 基础配置；在 PC 命令行执行 <code>ipconfig</code> 检查</td></tr>
+<tr><td>设备启动后立即退出</td><td>虚拟网卡被禁用，或 360 等软件拦驱动</td><td>启用 VirtualBox Host-Only 网卡；退出安全软件后重试</td></tr>
+</tbody>
+</table>
+<p>处理故障时记住一个原则：先看报错原文和错误代码，再做针对性处理，不要反复卸载重装。绝大多数"错误代码 40"都能通过"管理员运行 + 注册设备 + 版本匹配"这三步解决。</p>
+
+<h2 id="ch-2-5">2.5 必做实验 0：两个网段互通</h2>
+<p>这是全书第一个完整实验，按"规划地址 → 配置 PC → 配置路由器 → 验证 → 故意改坏"的顺序完成。实验本身很简单，重点是把每一步的预期现象说清楚。</p>
+<h3>实验目标</h3>
+<p>一台 AR2220 连接两台 PC，让 192.168.1.0/24 与 192.168.2.0/24 两个网段能够互相 ping 通，并读懂路由器上的接口状态与直连路由。</p>
+<h3>拓扑与地址规划</h3>
+<p>在 eNSP 中拖出一台 AR2220 与两台 PC，用 Copper 线连接：PC1 的 Ethernet 0/0/1 接 R1 的 GE0/0/0，PC2 的 Ethernet 0/0/1 接 R1 的 GE0/0/1。地址规划见表 2-3。</p>
+<table>
+<caption>表 2-3 实验 0 地址规划</caption>
+<thead>
+<tr><th>设备</th><th>接口 / 角色</th><th>IP 地址</th><th>掩码</th><th>网关</th></tr>
+</thead>
+<tbody>
+<tr><td>R1</td><td>GE0/0/0</td><td>192.168.1.254</td><td>255.255.255.0</td><td>—</td></tr>
+<tr><td>R1</td><td>GE0/0/1</td><td>192.168.2.254</td><td>255.255.255.0</td><td>—</td></tr>
+<tr><td>PC1</td><td>网卡</td><td>192.168.1.1</td><td>255.255.255.0</td><td>192.168.1.254</td></tr>
+<tr><td>PC2</td><td>网卡</td><td>192.168.2.1</td><td>255.255.255.0</td><td>192.168.2.254</td></tr>
+</tbody>
+</table>
+<h3>配置步骤</h3>
+<p>PC 端：双击 PC 打开"基础配置"，IPv4 配置选择"静态"，填入地址、掩码、网关后必须点击"应用"。路由器端在命令行依次执行：</p>
+<p class="code-label">R1 · 配置两个接口地址</p>
+<pre data-lang="text"><code>system-view
+sysname R1
+interface GigabitEthernet 0/0/0
+ ip address 192.168.1.254 24
+ undo shutdown
+interface GigabitEthernet 0/0/1
+ ip address 192.168.2.254 24
+ undo shutdown
+quit
+display ip interface brief</code></pre>
+<p>关键回显如下，Physical 与 Protocol 两列都为 up 才表示接口可用：</p>
+<pre data-lang="text"><code>Interface            IP Address/Mask      Physical   Protocol
+GigabitEthernet0/0/0 192.168.1.254/24     up         up
+GigabitEthernet0/0/1 192.168.2.254/24     up         up</code></pre>
+<h3>验证</h3>
+<p>打开 PC1 的"命令行"页签，执行 <code>ping 192.168.2.1</code>。预期看到 5 条 <code>From 192.168.2.1: bytes=32 seq=1 ttl=127 time=…</code>，丢包率为 0%。再执行 <code>ping 192.168.1.254</code>，回包 TTL 为 255。TTL 的差别说明前者由 PC2 回复（Windows 初始 TTL 128，经过一跳路由器后减为 127），后者由路由器自己回复（VRP 初始 TTL 255）。</p>
+<table>
+<caption>表 2-4 实验 0 预期现象</caption>
+<thead>
+<tr><th>测试</th><th>命令</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>PC1 → 网关</td><td><code>ping 192.168.1.254</code></td><td>通，TTL=255</td></tr>
+<tr><td>PC1 → PC2</td><td><code>ping 192.168.2.1</code></td><td>通，TTL=127</td></tr>
+<tr><td>PC2 → PC1</td><td><code>ping 192.168.1.1</code></td><td>通，TTL=127</td></tr>
+<tr><td>R1 路由表</td><td><code>display ip routing-table</code></td><td>有 192.168.1.0/24 与 192.168.2.0/24 两条 Direct 路由</td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-2-6">2.6 破坏性验证与验收</h2>
+<p>在进入下一阶段前，故意改坏三处并观察现象。能说出"为什么坏"，比"配通了"更有价值。</p>
+<table>
+<caption>表 2-5 实验 0 破坏性验证</caption>
+<thead>
+<tr><th>故意改坏什么</th><th>操作</th><th>预期现象</th><th>原因</th></tr>
+</thead>
+<tbody>
+<tr><td>PC2 的网关</td><td>改为 192.168.2.1</td><td>PC1 ping PC2 不通</td><td>PC2 的回包要交给网关，网关地址不存在，回包出不去</td></tr>
+<tr><td>PC1 的掩码</td><td>改为 255.255.255.128（/25）</td><td>PC1 连网关也 ping 不通</td><td>/25 下 192.168.1.254 不属于本网段，PC1 认为它在别的网段，无法直接到达</td></tr>
+<tr><td>R1 的 GE0/0/1</td><td>在接口下执行 <code>shutdown</code></td><td>PC1 ping PC2 不通，接口显示 down / down</td><td>接口关闭后 192.168.2.0/24 的直连路由随之消失</td></tr>
+</tbody>
+</table>
+<table>
+<caption>表 2-6 阶段 0 验收表</caption>
+<thead>
+<tr><th>序号</th><th>验收项</th><th>通过标准</th><th>自评</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>环境安装</td><td>eNSP 能启动 AR2220 与 S5700，无错误代码</td><td>☐</td></tr>
+<tr><td>2</td><td>接口状态</td><td><code>display ip interface brief</code> 中两个接口均 up/up</td><td>☐</td></tr>
+<tr><td>3</td><td>跨网段互通</td><td>PC1 与 PC2 双向 ping 通</td><td>☐</td></tr>
+<tr><td>4</td><td>原理说明</td><td>能独立说清三处破坏各自的原因与修复方法</td><td>☐</td></tr>
+</tbody>
+</table>
+<p>完成验收后关闭并保存拓扑。后续阶段会反复用到"先看接口 up/down，再看地址与路由"这个习惯，它是所有排错的起点。</p>
+</div>
+<div class="chapter">
+<h1 id="ch-3">第 3 章 阶段 1：网络基础——分层、IP 与 ARP</h1>
+<p>配置命令可以背，排错思路背不来。排错思路来自对"包从哪来、到哪去、每一层看什么"的理解，而这三件事都由本章的三个知识点决定：分层模型、子网划分、ARP。</p>
+
+<h2 id="ch-3-1">3.1 阶段目标</h2>
+<p>学完本章，你应当能说清数据从一台 PC 到另一台 PC 经过哪些层、每层加什么头部；能手算子网划分并判断两个地址是否同网段；能说清同网段与跨网段时 ARP 请求的目标分别是谁。</p>
+<ul>
+<li>写出 /25 到 /28 的掩码、块大小与可用主机数；</li>
+<li>给定任意 IP 与前缀，算出网络地址、广播地址、可用范围；</li>
+<li>解释"跨网段 ping 时 ARP 问的是网关 MAC"的原因。</li>
+</ul>
+
+<h2 id="ch-3-2">3.2 分层模型：每层只管一件事</h2>
+<p>网络通信按层组织：每一层为上一层提供服务，对等层之间按协议对话。分层的好处是换掉一层不影响其他层——把网线从铜缆换成光纤，IP 与路由的配置完全不用改。</p>
+<table>
+<caption>表 3-1 分层、协议、地址与设备</caption>
+<thead>
+<tr><th>层次</th><th>典型协议</th><th>数据单元</th><th>标识地址</th><th>代表设备</th></tr>
+</thead>
+<tbody>
+<tr><td>应用层</td><td>HTTP、DNS、DHCP</td><td>报文</td><td>—</td><td>服务器、客户端</td></tr>
+<tr><td>传输层</td><td>TCP、UDP</td><td>段</td><td>端口号</td><td>—</td></tr>
+<tr><td>网络层</td><td>IP、ICMP、OSPF</td><td>包</td><td>IP 地址</td><td>路由器、三层交换机</td></tr>
+<tr><td>数据链路层</td><td>Ethernet、802.1Q、STP</td><td>帧</td><td>MAC 地址</td><td>交换机、网卡</td></tr>
+<tr><td>物理层</td><td>电信号、光信号</td><td>比特</td><td>—</td><td>网线、光纤、中继器</td></tr>
+</tbody>
+</table>
+<p>记住一条主线：交换机看 MAC 在二层转发，路由器看 IP 在三层转发；二层广播域由 VLAN 切分，三层广播域由路由器接口切分。后面所有配置，都是在回答"这个包在二层从哪进、从哪出，在三层从哪进、从哪出"。</p>
+
+<h2 id="ch-3-3">3.3 IP 地址、掩码与网关</h2>
+<p>IPv4 地址共 32 位，写成 4 段十进制数。掩码用连续的 1 标出网络位，剩下的 0 是主机位；前缀 /24 表示前 24 位是网络位。常用前缀的取值必须烂熟，见表 3-2。</p>
+<table>
+<caption>表 3-2 常用前缀速查</caption>
+<thead>
+<tr><th>前缀</th><th>掩码</th><th>子网地址数</th><th>可用主机数</th><th>块大小</th></tr>
+</thead>
+<tbody>
+<tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td><td>256</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td>128</td><td>126</td><td>128</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>64</td><td>62</td><td>64</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>32</td><td>30</td><td>32</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td><td>16</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>4</td><td>2</td><td>4</td></tr>
+</tbody>
+</table>
+<p>三个公式串起全部计算：主机位 h = 32 − 前缀；子网地址数 = 2<sup>h</sup>；可用主机数 = 2<sup>h</sup> − 2（去掉网络地址与广播地址）。块大小 = 256 − 掩码最后一个非 255 的字节，也就是 2<sup>h</sup>。</p>
+<h3>子网计算四步法</h3>
+<ol>
+<li>算块大小：块大小 = 2<sup>h</sup>；</li>
+<li>定网络地址：用关键字节的主机值除以块大小，向下取整再乘回块大小；</li>
+<li>定广播地址：下一块的起点减 1；</li>
+<li>写可用范围：网络地址加 1 到广播地址减 1。</li>
+</ol>
+<p>以 192.168.10.100/26 为例：h = 6，块大小 64；关键字节 100 落在 64 与 128 之间，所以网络地址是 192.168.10.64，广播地址是 192.168.10.127，可用范围 192.168.10.65–192.168.10.126，共 62 台。表 3-3 的练习请先自己算完再看答案。</p>
+<table>
+<caption>表 3-3 子网划分自测（右列为答案）</caption>
+<thead>
+<tr><th>题目</th><th>答案</th></tr>
+</thead>
+<tbody>
+<tr><td>求 172.16.20.200/27 的网络地址与广播地址</td><td>网络 172.16.20.192，广播 172.16.20.223，可用 172.16.20.193–222</td></tr>
+<tr><td>192.168.1.70/28 属于哪个子网？可用主机多少台？</td><td>子网 192.168.1.64/28，可用 14 台（.65–.78）</td></tr>
+<tr><td>把 192.168.1.0/24 划成 4 个等长子网，前缀与掩码是多少？</td><td>/26，掩码 255.255.255.192，每个子网 62 台</td></tr>
+<tr><td>192.168.1.10/25 与 192.168.1.200/25 是否同网段？</td><td>不同：.10 属于 0–127 块，.200 属于 128–255 块</td></tr>
+<tr><td>一个 /27 子网能划出几个 /30 的互联子网？</td><td>8 个：/27 共 32 个地址，每个 /30 占 4 个地址，32 ÷ 4 = 8</td></tr>
+</tbody>
+</table>
+<p>网关是主机访问非本网段地址时的默认出口，一般是本网段路由器接口的地址。同一网段内的两台主机通信不经过网关；只有目的地址不在本网段，主机才把包交给网关。网关地址必须与主机在同一网段，否则主机根本无法把包发给它。</p>
+
+<h2 id="ch-3-4">3.4 ARP：把 IP 地址换成 MAC 地址</h2>
+<p>以太网在链路上交付帧，必须知道下一跳的 MAC 地址。ARP 用"广播问、单播答"完成 IP 到 MAC 的解析，结果保存在 ARP 表里，避免每次都重新询问。关键在于：主机要解析的是"下一跳"的 MAC，而不是最终目标的 MAC。</p>
+<table>
+<caption>表 3-4 两种场景下 ARP 请求的目标</caption>
+<thead>
+<tr><th>场景</th><th>主机的判断</th><th>ARP 请求"谁是"</th><th>帧的目的 MAC</th></tr>
+</thead>
+<tbody>
+<tr><td>同网段：192.168.1.10 → 192.168.1.20/24</td><td>目的地址在本网段</td><td>目标主机 192.168.1.20</td><td>先广播，拿到后单播给目标主机</td></tr>
+<tr><td>跨网段：192.168.1.10 → 192.168.2.20/24</td><td>目的地址不在本网段，交给网关</td><td>网关 192.168.1.254</td><td>网关的 MAC</td></tr>
+</tbody>
+</table>
+<p>所以跨网段 ping 时，第一帧的 ARP 问的是网关的 MAC，而不是目标主机的 MAC。真正端到端不变的只有 IP 地址；源 MAC 与目的 MAC 每经过一跳路由器都会被重写，TTL 每跳减 1。</p>
+<h3>一次跨网段 ping 的完整路径</h3>
+<ol>
+<li>PC1 用掩码判断 192.168.2.20 不在 192.168.1.0/24 内，把包交给网关 192.168.1.254；</li>
+<li>PC1 对网关 IP 发 ARP 请求，拿到 R1 GE0/0/0 的 MAC，把 IP 包封装成帧发出；</li>
+<li>R1 收到帧，剥掉二层头，查路由表找到 192.168.2.0/24 的出接口与下一跳；</li>
+<li>R1 对 192.168.2.20 发 ARP 请求获取 PC2 的 MAC，重新封装成帧从另一接口发出；</li>
+<li>PC2 收到后回包，沿相反方向重复同样的过程。</li>
+</ol>
+
+<h2 id="ch-3-5">3.5 必做实验 1：掩码决定转发路径</h2>
+<p>这个实验不需要任何设备命令，只需修改两台 PC 的地址与掩码，观察 ping 结果如何随掩码变化。它用来验证 3.3 节的结论：掩码决定主机把流量交给谁。</p>
+<h3>实验目标</h3>
+<p>用两台 PC 验证一个反直觉的结论：同一根网线、同样的 IP 地址，只改掩码，通信结果就不同。交换机和路由器在本实验中不需要任何配置。</p>
+<h3>拓扑与地址规划</h3>
+<p>拖出一台 S5700 与两台 PC：PC1 接 GE0/0/1，PC2 接 GE0/0/2。S5700 默认所有端口都在 VLAN 1，等同于一台普通二层交换机。按表 3-5 分三步修改 PC 配置，每次修改后点击"应用"。</p>
+<table>
+<caption>表 3-5 实验 1 三步地址配置</caption>
+<thead>
+<tr><th>步骤</th><th>PC1</th><th>PC2</th><th>网关</th><th>预期 ping 结果</th></tr>
+</thead>
+<tbody>
+<tr><td>A</td><td>192.168.1.10 / 255.255.255.0</td><td>192.168.1.200 / 255.255.255.0</td><td>不填</td><td>通</td></tr>
+<tr><td>B</td><td>192.168.1.10 / 255.255.255.128</td><td>192.168.1.200 / 255.255.255.128</td><td>不填</td><td>不通</td></tr>
+<tr><td>C</td><td>192.168.1.10 / 255.255.255.0</td><td>192.168.1.200 / 255.255.255.128</td><td>不填</td><td>不通</td></tr>
+</tbody>
+</table>
+<h3>操作与观察</h3>
+<p>在 PC1 命令行执行 <code>ping 192.168.1.200</code>。步骤 A 应能收到回包：</p>
+<pre data-lang="text"><code>Ping 192.168.1.200: 32 data bytes, Press Ctrl_C to break
+From 192.168.1.200: bytes=32 seq=1 ttl=128 time=2 ms
+From 192.168.1.200: bytes=32 seq=1 ttl=128 time=1 ms
+（时间数值因机器而异，只要出现 From 且丢包为 0% 即为通）</code></pre>
+<p>步骤 B 与 C 的预期是持续出现 <code>Request timeout!</code>。原因是：/25 的块大小是 128，PC2 的 192.168.1.200 属于 128–255 这一块，而 PC1 的 192.168.1.10 属于 0–127 这一块。PC2 认为 PC1 在别的网段，于是把回包交给网关，但网关没有填写，回包发不出去。步骤 C 中即使 PC1 认为同网段，PC2 仍然认为不同网段，所以同样不通。</p>
+<p>这个实验说明：主机完全依据"自己的掩码"判断目的地址是否同网段，它不会去征询交换机或对端的意见。工程上所有接口的掩码必须按规划统一配置，一边 /24、一边 /25 的混配是典型的"单通"或"不通"故障源。</p>
+
+<h2 id="ch-3-6">3.6 常见误区与验收</h2>
+<table>
+<caption>表 3-6 阶段 1 常见误区</caption>
+<thead>
+<tr><th>常见说法</th><th>为什么不对</th><th>正确理解</th></tr>
+</thead>
+<tbody>
+<tr><td>"掩码 /24 和 /25 都能通信，无所谓"</td><td>掩码决定主机把流量交给谁</td><td>两端掩码不一致会导致不通或单通</td></tr>
+<tr><td>"跨网段 ping 时 PC 会 ARP 目标主机"</td><td>目的地址不在本网段</td><td>PC ARP 的是网关的地址</td></tr>
+<tr><td>"IP 不变，MAC 也不变"</td><td>每跳都会重写二层头</td><td>IP 端到端不变，MAC 逐跳改变，TTL 逐跳减 1</td></tr>
+<tr><td>"网关随便填一个能通的地址就行"</td><td>网关必须与主机在同一网段</td><td>网关地址必须是本网段内某个路由器接口的地址</td></tr>
+</tbody>
+</table>
+<table>
+<caption>表 3-7 阶段 1 验收表</caption>
+<thead>
+<tr><th>序号</th><th>验收项</th><th>通过标准</th><th>自评</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>前缀速算</td><td>不查表写出 /25–/28 的掩码、块大小、可用主机数</td><td>☐</td></tr>
+<tr><td>2</td><td>子网计算</td><td>表 3-3 五道题独立算对至少四道</td><td>☐</td></tr>
+<tr><td>3</td><td>实验 1</td><td>三步现象与预期一致，并能解释每一步的原因</td><td>☐</td></tr>
+<tr><td>4</td><td>ARP 原理</td><td>不看书讲清跨网段 ping 中每一次 ARP 的目标与作用</td><td>☐</td></tr>
+</tbody>
+</table>
+</div>
+<div class="chapter">
+<h1 id="ch-4">第 4 章 阶段 2：交换技术——VLAN、Trunk 与 STP</h1>
+<p>交换机默认把所有端口放进同一个广播域，一台主机发广播，全网都收到。VLAN 解决广播域隔离，Trunk 解决多 VLAN 跨设备传输，STP 解决冗余链路带来的环路，Eth-Trunk 解决带宽与链路冗余。这四件事构成交换技术的全部主线。</p>
+
+<h2 id="ch-4-1">4.1 阶段目标</h2>
+<p>完成本阶段后，你应当能配置 VLAN 与 Trunk，解释"同 VLAN 跨交换机可通、不同 VLAN 不通"的原因；能看懂 <code>display stp brief</code> 中的端口角色并说出阻塞端口存在的原因；了解 Eth-Trunk 的作用与基本配置。</p>
+<ul>
+<li>在 S5700 上划分 VLAN 并把端口划入对应 VLAN；</li>
+<li>配置 Trunk 放行指定 VLAN，并说出默认只放行 VLAN 1 的坑；</li>
+<li>用 <code>display vlan</code>、<code>display port vlan</code>、<code>display stp brief</code> 验证配置。</li>
+</ul>
+
+<h2 id="ch-4-2">4.2 为什么需要 VLAN</h2>
+<p>以太网交换机工作在第 2 层：收到一个广播帧，会从除入端口外的所有端口泛洪出去。主机越多，广播流量越大；同时不同部门之间二层直接可达，也不利于隔离。VLAN（虚拟局域网）把一台物理交换机切分成多个逻辑广播域：每个 VLAN 是一个独立的广播域，VLAN 内可以二层互通，VLAN 之间二层隔离，必须经过三层设备才能互通。</p>
+<p>端口按链路类型分为三种：Access 口连接 PC 或服务器，只属于一个 VLAN，进出帧都不带标签；Trunk 口连接交换机或路由器，承载多个 VLAN，用 802.1Q 标签区分；Hybrid 口更灵活，入门阶段先不展开。表 4-1 是 Access 与 Trunk 的对照。</p>
+<table>
+<caption>表 4-1 Access 与 Trunk 对比</caption>
+<thead>
+<tr><th>对比项</th><th>Access</th><th>Trunk</th></tr>
+</thead>
+<tbody>
+<tr><td>连接对象</td><td>PC、服务器等终端</td><td>交换机、路由器等网络设备</td></tr>
+<tr><td>VLAN 归属</td><td>只能属于 1 个 VLAN</td><td>可同时放行多个 VLAN</td></tr>
+<tr><td>帧标签</td><td>进出都不带标签</td><td>带 802.1Q 标签（与端口 PVID 相同的 VLAN 出方向可能剥离）</td></tr>
+<tr><td>关键配置</td><td><code>port link-type access</code>；<code>port default vlan 10</code></td><td><code>port link-type trunk</code>；<code>port trunk allow-pass vlan 10 20</code></td></tr>
+<tr><td>常见坑</td><td>忘记改链路类型，端口仍在默认 VLAN 1</td><td>默认只放行 VLAN 1，不写 allow-pass 其他 VLAN 无法通过</td></tr>
+</tbody>
+</table>
+<p>802.1Q 在以太网帧的源 MAC 之后插入 4 字节标签，其中 12 位 VID 标识 VLAN。帧在交换机内的处理可以概括为三句话：入方向 Access 口给无标签帧打上端口 PVID 对应的 VLAN；Trunk 口按 <code>allow-pass</code> 列表决定是否放行；出方向 Access 口剥掉标签，Trunk 口保留标签（与出端口 PVID 相同且允许通过的 VLAN 会剥离）。</p>
+
+<h2 id="ch-4-3">4.3 STP：有环才有 STP</h2>
+<p>二层以太网帧没有 TTL，一旦链路成环，广播帧会沿环永久循环并被不断复制，形成广播风暴，交换机 CPU 飙升、业务中断。STP（生成树协议）的作用是：在冗余链路中逻辑上阻塞一部分端口，把环形拓扑剪成一棵树；主链路故障时，被阻塞的端口再切换为转发，兼顾冗余与无环。</p>
+<table>
+<caption>表 4-2 STP 常见端口角色与状态</caption>
+<thead>
+<tr><th>角色 / 状态</th><th>含义</th></tr>
+</thead>
+<tbody>
+<tr><td>根端口（ROOT）</td><td>非根交换机上去往根桥路径开销最小的端口</td></tr>
+<tr><td>指定端口（DESI）</td><td>每条链路上负责转发的那一个端口，根桥上的端口都是指定端口</td></tr>
+<tr><td>阻塞端口（ALTE / BACK）</td><td>被 STP 逻辑阻塞，不转发业务帧，作为备份链路</td></tr>
+<tr><td>Forwarding</td><td>转发用户流量并学习源 MAC</td></tr>
+<tr><td>Discarding</td><td>不转发、不学习，<code>display stp brief</code> 中的 STP State 显示为 DISCARDING</td></tr>
+</tbody>
+</table>
+<p>根桥选举看桥 ID：优先级 + MAC 地址，数值最小者当选，默认优先级为 32768。华为 S5700 默认运行 MSTP，兼容 STP 与 RSTP，<code>display stp brief</code> 会直接列出每个端口的角色与状态。本阶段不深究 MSTP 多实例，只要求看到 ALTE 端口时能说出"这是 STP 为消除环路而阻塞的备份端口"。</p>
+
+<h2 id="ch-4-4">4.4 Eth-Trunk：把多条链路捆成一条</h2>
+<p>Eth-Trunk（链路聚合）把多条物理链路捆绑成一条逻辑链路：带宽叠加、一条断开不影响业务，而且对 STP 来说它只是一条链路，不会像多条独立并行链路那样被 STP 阻塞掉大部分。Eth-Trunk 有两种模式：manual load-balance（手工聚合，不协商）和 lacp-static（启用 LACP 协商，推荐）。成员口的速率、双工、VLAN 配置必须一致，常见款型默认最多 8 个成员口，以具体款型规格为准。</p>
+<p class="code-label">Eth-Trunk 基本配置（两端交换机对称配置）</p>
+<pre data-lang="text"><code>interface Eth-Trunk 1
+ mode lacp-static
+ trunkport GigabitEthernet 0/0/4 to GigabitEthernet 0/0/5
+ port link-type trunk
+ port trunk allow-pass vlan 10 20</code></pre>
+<p>成员口加入聚合组前必须保持默认配置，否则会提示配置冲突并加入失败；聚合组的链路类型与放行 VLAN 统一配在 Eth-Trunk 逻辑接口上，物理成员口继承该配置。</p>
+
+<h2 id="ch-4-5">4.5 必做实验 2：跨交换机 VLAN 与 Trunk</h2>
+<p>实验 2 是阶段 2 的核心：两台交换机通过一条 Trunk 互联，四台 PC 分属两个 VLAN。先完成本节的连通性验证，再进入 4.6 节观察 STP 与 Eth-Trunk。</p>
+<h3>实验目标</h3>
+<p>两台 S5700 通过 Trunk 互联，四台 PC 分别属于 VLAN 10 与 VLAN 20，验证"同 VLAN 跨交换机可通、不同 VLAN 隔离"。</p>
+<h3>拓扑与地址规划</h3>
+<table>
+<caption>表 4-3 实验 2 拓扑与地址规划</caption>
+<thead>
+<tr><th>设备</th><th>接口</th><th>链路或所属 VLAN</th><th>地址与说明</th></tr>
+</thead>
+<tbody>
+<tr><td>S1</td><td>GE0/0/1</td><td>Access VLAN 10 → PC1</td><td>PC1：192.168.10.1/24</td></tr>
+<tr><td>S1</td><td>GE0/0/2</td><td>Access VLAN 20 → PC2</td><td>PC2：192.168.20.1/24</td></tr>
+<tr><td>S1</td><td>GE0/0/3</td><td>Trunk → S2 GE0/0/3</td><td>放行 VLAN 10、20</td></tr>
+<tr><td>S2</td><td>GE0/0/1</td><td>Access VLAN 10 → PC3</td><td>PC3：192.168.10.2/24</td></tr>
+<tr><td>S2</td><td>GE0/0/2</td><td>Access VLAN 20 → PC4</td><td>PC4：192.168.20.2/24</td></tr>
+</tbody>
+</table>
+<p>PC 的网关留空，本实验只验证二层互通，不涉及跨 VLAN 路由。四台 PC 两两同网段：PC1 与 PC3 在 192.168.10.0/24，PC2 与 PC4 在 192.168.20.0/24。</p>
+<h3>配置步骤</h3>
+<p>S1 的完整配置如下，S2 按同样思路配置（GE0/0/3 为 Trunk，GE0/0/1 接 PC3 划入 VLAN 10，GE0/0/2 接 PC4 划入 VLAN 20）：</p>
+<p class="code-label">S1 · VLAN 10 与 20、Access 口与 Trunk</p>
+<pre data-lang="text"><code>system-view
+sysname S1
+vlan batch 10 20
+interface GigabitEthernet 0/0/1
+ port link-type access
+ port default vlan 10
+interface GigabitEthernet 0/0/2
+ port link-type access
+ port default vlan 20
+interface GigabitEthernet 0/0/3
+ port link-type trunk
+ port trunk allow-pass vlan 10 20
+quit</code></pre>
+<p class="code-label">S2 · 对称配置（注意各端口连接的 PC 不同）</p>
+<pre data-lang="text"><code>system-view
+sysname S2
+vlan batch 10 20
+interface GigabitEthernet 0/0/1
+ port link-type access
+ port default vlan 10
+interface GigabitEthernet 0/0/2
+ port link-type access
+ port default vlan 20
+interface GigabitEthernet 0/0/3
+ port link-type trunk
+ port trunk allow-pass vlan 10 20
+quit</code></pre>
+<h3>验证</h3>
+<p>先看配置，再测连通性。在 S1 上执行 <code>display vlan</code>，应看到 VLAN 10 的成员包含 GE0/0/1 与 Trunk 口 GE0/0/3（Trunk 成员通常带 U 或 T 标记）；执行 <code>display port vlan</code>，应看到 GE0/0/3 的链路类型为 trunk，Trunk VLAN List 中包含 10 与 20。</p>
+<table>
+<caption>表 4-4 实验 2 预期现象</caption>
+<thead>
+<tr><th>测试</th><th>命令</th><th>预期</th><th>结论</th></tr>
+</thead>
+<tbody>
+<tr><td>PC1 → PC3</td><td><code>ping 192.168.10.2</code></td><td>通</td><td>同 VLAN 跨交换机，Trunk 放行正确</td></tr>
+<tr><td>PC3 → PC1</td><td><code>ping 192.168.10.1</code></td><td>通</td><td>双向可达</td></tr>
+<tr><td>PC1 → PC2</td><td><code>ping 192.168.20.1</code></td><td>不通</td><td>同交换机、不同 VLAN，二层隔离</td></tr>
+<tr><td>PC1 → PC4</td><td><code>ping 192.168.20.2</code></td><td>不通</td><td>不同 VLAN 跨交换机，Trunk 不放行也无三层网关</td></tr>
+<tr><td>PC2 → PC4</td><td><code>ping 192.168.20.2</code></td><td>通</td><td>VLAN 20 的跨交换机通信正常</td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-4-6">4.6 进阶观察：STP 阻塞与链路聚合</h2>
+<p>基础实验只有一条交换机互联链路，不存在环，所以看不到 STP 阻塞。按下面两步观察 STP 与 Eth-Trunk 的作用。</p>
+<h3>步骤 1：制造一个环，观察 ALTE</h3>
+<p>在 S1 与 S2 的 GE0/0/4 之间再加一条线，两端 GE0/0/4 保持默认配置（Access、VLAN 1）。此时两台交换机之间存在两条并行路径，二层环路形成。分别在两台交换机上执行 <code>display stp brief</code>：通常在其中一台（非根桥一侧）看到某个端口角色为 ALTE、状态为 DISCARDING，且端口号较大的一条更可能被阻塞，以实际回显为准。此时 PC1 到 PC3 仍然 ping 通——STP 只阻塞了其中一条链路，业务流量沿另一条链路转发。</p>
+<h3>步骤 2：用 Eth-Trunk 替代单条链路（选做）</h3>
+<p>删除 GE0/0/3 的连线，把 S1、S2 的 GE0/0/4 与 GE0/0/5 用两条线相连，然后在两端分别执行：</p>
+<p class="code-label">S1 与 S2 · LACP 模式链路聚合</p>
+<pre data-lang="text"><code>interface Eth-Trunk 1
+ mode lacp-static
+ trunkport GigabitEthernet 0/0/4 to GigabitEthernet 0/0/5
+ port link-type trunk
+ port trunk allow-pass vlan 10 20
+quit</code></pre>
+<p>验证命令：<code>display eth-trunk 1</code> 应看到两个成员口状态为 Up、Selected，WorkingMode 为 LACP；<code>display stp brief</code> 中只出现 Eth-Trunk1 一个逻辑端口，角色为 ROOT 或 DESI、状态为 FORWARDING，不再有 ALTE。此时再关掉任意一个成员口（接口下执行 <code>shutdown</code>），<code>display eth-trunk 1</code> 显示一个成员 Up、一个 Down，PC1 到 PC3 的 ping 仍不中断——这就是链路冗余。</p>
+
+<h2 id="ch-4-7">4.7 破坏性验证</h2>
+<p>在基础实验（仅 GE0/0/3 一条 Trunk 链路）上依次做下面的破坏，每做一处先预测结果，再实际操作验证。</p>
+<table>
+<caption>表 4-5 实验 2 破坏性验证</caption>
+<thead>
+<tr><th>故意改坏什么</th><th>操作</th><th>预期现象</th><th>原因与修复</th></tr>
+</thead>
+<tbody>
+<tr><td>Trunk 放行列表</td><td>在 S2 的 GE0/0/3 执行 <code>undo port trunk allow-pass vlan 10 20</code></td><td>PC1 ping 不通 PC3；<code>display port vlan</code> 显示 Trunk VLAN List 只剩 1</td><td>Trunk 不放行 VLAN 10、20；补回 allow-pass 命令</td></tr>
+<tr><td>端口 VLAN 归属</td><td>把 S2 的 GE0/0/1 改为 <code>port default vlan 20</code></td><td>PC1 ping 不通 PC3，但 PC3 与 PC4 可互通</td><td>VLAN 归属由端口配置决定；改回 VLAN 10</td></tr>
+<tr><td>链路类型</td><td>把 S1 的 GE0/0/1 改为 <code>port link-type trunk</code></td><td>PC1 与 PC3 不通</td><td>该口不再属于 VLAN 10，PC1 的帧落入 VLAN 1</td></tr>
+<tr><td>成员口状态（选做）</td><td>在 Eth-Trunk 成员口 GE0/0/4 执行 <code>shutdown</code></td><td><code>display eth-trunk 1</code> 显示一个 Up、一个 Down，PC1 ping PC3 仍通</td><td>LACP 把流量切到剩余成员口；执行 <code>undo shutdown</code> 恢复</td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-4-8">4.8 阶段验收</h2>
+<table>
+<caption>表 4-6 阶段 2 验收表</caption>
+<thead>
+<tr><th>序号</th><th>验收项</th><th>通过标准</th><th>自评</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>VLAN 配置</td><td>S1、S2 各自建好 VLAN 10、20，端口归属正确</td><td>☐</td></tr>
+<tr><td>2</td><td>连通性</td><td>表 4-4 五种测试全部符合预期</td><td>☐</td></tr>
+<tr><td>3</td><td>查询命令</td><td>能用 <code>display vlan</code>、<code>display port vlan</code> 定位端口与 Trunk 配置</td><td>☐</td></tr>
+<tr><td>4</td><td>STP 理解</td><td>看到 ALTE / DISCARDING 能说出成因与作用</td><td>☐</td></tr>
+<tr><td>5</td><td>破坏性验证</td><td>四处破坏的现象全部预测正确，并能独立修复</td><td>☐</td></tr>
+</tbody>
+</table>
+</div>
+<div class="chapter">
+<h1 id="ch-5">第 5 章 阶段 3：路由技术——静态路由与 OSPF</h1>
+<p>交换解决"同一个网段里怎么走"，路由解决"不同网段之间怎么走"。本章先建立路由表与最长匹配的概念，再掌握静态路由与默认路由，最后用 OSPF 单区域让三台路由器自动学会彼此的路由。</p>
+
+<h2 id="ch-5-1">5.1 阶段目标</h2>
+<p>完成本阶段后，你应当能读懂路由表，说清最长匹配与优先级的作用；能配置静态路由、默认路由与浮动静态路由；能在三台路由器上配置 OSPF 单区域并看到邻居状态为 Full。</p>
+<ul>
+<li>用 <code>display ip routing-table</code> 说出某条路由的来源、优先级、开销与下一跳；</li>
+<li>用静态路由打通 R1 的 LoopBack 到 R3 的 LoopBack；</li>
+<li>用 OSPF 单区域替换静态路由，并验证邻居 Full、路由表正确。</li>
+</ul>
+
+<h2 id="ch-5-2">5.2 路由表：路由器怎么选路</h2>
+<p>路由器收到一个包，取出目的 IP，在路由表里找匹配的路由：先看谁能匹配（目的网段包含该地址），再看优先级，最后看开销。多条路由都匹配时，前缀最长者胜出，这就是最长匹配原则，而且最长匹配优先于优先级比较。</p>
+<table>
+<caption>表 5-1 路由表关键字段</caption>
+<thead>
+<tr><th>字段</th><th>含义</th><th>示例</th></tr>
+</thead>
+<tbody>
+<tr><td>Destination / Mask</td><td>目的网段与前缀长度</td><td>192.168.2.0/24</td></tr>
+<tr><td>Proto</td><td>路由来源</td><td>Direct、Static、OSPF、RIP</td></tr>
+<tr><td>Pre</td><td>路由优先级，数值越小越优先</td><td>Direct 0，OSPF 10，Static 60，RIP 100</td></tr>
+<tr><td>Cost</td><td>同一种协议内比较的开销</td><td>OSPF 按接口带宽计算</td></tr>
+<tr><td>NextHop / Interface</td><td>下一跳地址与出接口</td><td>12.1.1.2 / GE0/0/0</td></tr>
+</tbody>
+</table>
+<table>
+<caption>表 5-2 最长匹配示例</caption>
+<thead>
+<tr><th>目的地址</th><th>匹配的路由</th><th>选路结果</th></tr>
+</thead>
+<tbody>
+<tr><td>192.168.1.5</td><td>192.168.1.0/24 与 0.0.0.0/0 都匹配</td><td>选 192.168.1.0/24，因为前缀最长</td></tr>
+<tr><td>192.168.5.5</td><td>只匹配 0.0.0.0/0</td><td>走默认路由</td></tr>
+<tr><td>192.168.1.5</td><td>静态 /24（Pre 60）与 OSPF /24（Pre 10）都匹配</td><td>前缀相同比优先级，选 OSPF</td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-5-3">5.3 静态路由与默认路由</h2>
+<p>静态路由由管理员手工配置，命令格式为 <code>ip route-static 目标网络 掩码 下一跳</code>。默认路由是 0.0.0.0/0，匹配所有"没有更具体路由"的流量，常用于出口方向。浮动静态路由给备份路由设置更大的优先级数值（数值越大越不优先），主路由失效时备份自动顶替。</p>
+<p class="code-label">静态路由、默认路由与浮动静态路由示例</p>
+<pre data-lang="text"><code>ip route-static 192.168.2.0 255.255.255.0 12.1.1.2
+ip route-static 0.0.0.0 0.0.0.0 202.100.1.1
+ip route-static 192.168.2.0 24 12.1.1.3 preference 80</code></pre>
+<p>第一条的掩码可以写 255.255.255.0，也可以简写为 24。第三条的优先级设为 80，比静态路由默认的 60 大，所以平时不生效，只有主路由（Pre 60）从路由表消失后才顶替。静态路由适合拓扑简单、路由数量少的场景；网络一大，逐台手工配置与维护的成本就无法接受，需要动态路由协议。</p>
+
+<h2 id="ch-5-4">5.4 RIP 与 OSPF</h2>
+<p>动态路由协议让路由器自动交换路由信息。RIP 与 OSPF 代表了两种思路：RIP 是距离矢量协议，路由器只听邻居说"我到某网段要几跳"；OSPF 是链路状态协议，每台路由器拿到全网拓扑后各自用 SPF 算法算最短路径树。入门阶段对比两者即可，重点掌握 OSPF 单区域。</p>
+<table>
+<caption>表 5-3 RIP 与 OSPF 对比</caption>
+<thead>
+<tr><th>对比项</th><th>RIP</th><th>OSPF</th></tr>
+</thead>
+<tbody>
+<tr><td>协议类型</td><td>距离矢量，听邻居通告</td><td>链路状态，各自计算全局拓扑</td></tr>
+<tr><td>度量值</td><td>跳数，最大 15 跳，16 跳视为不可达</td><td>接口开销 cost = 参考带宽 ÷ 接口带宽</td></tr>
+<tr><td>收敛速度</td><td>慢，周期更新</td><td>快，触发更新并洪泛 LSA</td></tr>
+<tr><td>承载方式</td><td>UDP 520 端口</td><td>直接封装在 IP 中，协议号 89</td></tr>
+<tr><td>适用场景</td><td>小型网络</td><td>中大型企业网，本教程主线</td></tr>
+</tbody>
+</table>
+<p>OSPF 维护三张表：邻居表（<code>display ospf peer brief</code>）、链路状态数据库（<code>display ospf lsdb</code>）与路由表（<code>display ip routing-table protocol ospf</code>）。邻居状态机中最常看到的是 Down → Init → 2-Way → ExStart → Exchange → Loading → Full，其中 Full 才表示邻接关系建立完成、可以参与路由计算。表 5-4 给出每个状态卡住时的第一排查方向。</p>
+<table>
+<caption>表 5-4 OSPF 邻居状态与排查方向</caption>
+<thead>
+<tr><th>状态</th><th>含义</th><th>卡住时先查什么</th></tr>
+</thead>
+<tbody>
+<tr><td>Down</td><td>还没有收到 Hello 报文</td><td>接口是否 up、两端 area ID 是否一致、network 是否宣告了该接口</td></tr>
+<tr><td>Init</td><td>收到 Hello，但没看到自己的 Router ID</td><td>是否单通、是否被 ACL 过滤了 Hello、认证是否一致</td></tr>
+<tr><td>2-Way</td><td>双向通信已建立，开始选举 DR / BDR</td><td>DROther 与 DROther 之间停留在 2-Way 属正常</td></tr>
+<tr><td>ExStart / Exchange</td><td>主从协商、交换 DD 报文</td><td>常见于两端接口 MTU 不一致</td></tr>
+<tr><td>Loading</td><td>正在请求缺失的 LSA</td><td>链路不稳定，或部分 LSA 丢失</td></tr>
+<tr><td>Full</td><td>邻接关系建立完成</td><td>无需排查</td></tr>
+</tbody>
+</table>
+<p class="note">OSPF 的 <code>network</code> 命令后面跟的是反掩码（通配符），不是子网掩码：<code>network 192.168.1.0 0.0.0.255</code> 表示匹配 192.168.1.0–192.168.1.255。写成 255.255.255.0 是最常见的配置错误之一。此外 Hello 报文携带 area ID，两端 area 不一致会直接导致邻居无法建立。</p>
+
+<h2 id="ch-5-5">5.5 必做实验 3：三台路由器串联</h2>
+<p>实验 3 用同一个拓扑做两遍：任务 A 用静态路由，任务 B 用 OSPF 单区域替换。两遍都要求 R1 的 LoopBack 能 ping 通 R3 的 LoopBack，借此对比两种方式的配置量与验证现象。</p>
+<h3>拓扑与地址规划</h3>
+<p>三台 AR2220 串联：R1 的 GE0/0/0 接 R2 的 GE0/0/0，R2 的 GE0/0/1 接 R3 的 GE0/0/0，每台路由器各配一个 LoopBack 0 接口模拟内网业务网段。地址规划见表 5-5。</p>
+<table>
+<caption>表 5-5 实验 3 地址规划</caption>
+<thead>
+<tr><th>设备</th><th>接口</th><th>IP 地址 / 掩码</th><th>连接对象</th></tr>
+</thead>
+<tbody>
+<tr><td>R1</td><td>GE0/0/0</td><td>12.1.1.1/24</td><td>R2 的 GE0/0/0</td></tr>
+<tr><td>R1</td><td>LoopBack 0</td><td>1.1.1.1/32</td><td>—</td></tr>
+<tr><td>R2</td><td>GE0/0/0</td><td>12.1.1.2/24</td><td>R1 的 GE0/0/0</td></tr>
+<tr><td>R2</td><td>GE0/0/1</td><td>23.1.1.2/24</td><td>R3 的 GE0/0/0</td></tr>
+<tr><td>R2</td><td>LoopBack 0</td><td>2.2.2.2/32</td><td>—</td></tr>
+<tr><td>R3</td><td>GE0/0/0</td><td>23.1.1.3/24</td><td>R2 的 GE0/0/1</td></tr>
+<tr><td>R3</td><td>LoopBack 0</td><td>3.3.3.3/32</td><td>—</td></tr>
+</tbody>
+</table>
+<h3>任务 A：用静态路由实现全网互通</h3>
+<p>三台路由器的接口与 LoopBack 配置如下。R2 两侧都是直连网段，不需要静态路由；R1 与 R3 各需要两条去往对端业务网段的静态路由。</p>
+<p class="code-label">R1 · 接口、LoopBack 与静态路由</p>
+<pre data-lang="text"><code>system-view
+sysname R1
+interface GigabitEthernet 0/0/0
+ ip address 12.1.1.1 24
+interface LoopBack 0
+ ip address 1.1.1.1 32
+quit
+ip route-static 23.1.1.0 24 12.1.1.2
+ip route-static 3.3.3.3 32 12.1.1.2</code></pre>
+<p class="code-label">R2 · 接口与 LoopBack（两侧直连，无需静态路由）</p>
+<pre data-lang="text"><code>system-view
+sysname R2
+interface GigabitEthernet 0/0/0
+ ip address 12.1.1.2 24
+interface GigabitEthernet 0/0/1
+ ip address 23.1.1.2 24
+interface LoopBack 0
+ ip address 2.2.2.2 32</code></pre>
+<p class="code-label">R3 · 接口、LoopBack 与静态路由</p>
+<pre data-lang="text"><code>system-view
+sysname R3
+interface GigabitEthernet 0/0/0
+ ip address 23.1.1.3 24
+interface LoopBack 0
+ ip address 3.3.3.3 32
+quit
+ip route-static 12.1.1.0 24 23.1.1.2
+ip route-static 1.1.1.1 32 23.1.1.2
+quit</code></pre>
+<p>验证时注意带源地址 ping：在 R1 上执行 <code>ping -a 1.1.1.1 3.3.3.3</code>，用 LoopBack 地址作为源，才能同时验证去程与回程。预期出现 <code>From 3.3.3.3: bytes=56 seq=1 ttl=253</code>，TTL 为 253 说明中间经过了两台路由器（初始 255 减 2）。再执行 <code>tracert 3.3.3.3</code>，应看到 12.1.1.2、23.1.1.2、3.3.3.3 三跳。</p>
+<table>
+<caption>表 5-6 任务 A 验证要点</caption>
+<thead>
+<tr><th>命令</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ping -a 1.1.1.1 3.3.3.3</code></td><td>通，TTL=253</td></tr>
+<tr><td><code>display ip routing-table protocol static</code></td><td>R1 有 23.1.1.0/24 与 3.3.3.3/32，下一跳均为 12.1.1.2</td></tr>
+<tr><td><code>tracert 3.3.3.3</code></td><td>三跳：12.1.1.2 → 23.1.1.2 → 3.3.3.3</td></tr>
+</tbody>
+</table>
+<h3>任务 B：用 OSPF 替换静态路由</h3>
+<p>先删除任务 A 的静态路由，再三台路由器分别启用 OSPF 进程 1、区域 0，宣告各接口所在网段。LoopBack 是 /32，反掩码写 0.0.0.0。</p>
+<p class="code-label">R1 · 撤销静态路由并启用 OSPF</p>
+<pre data-lang="text"><code>undo ip route-static 23.1.1.0 24 12.1.1.2
+undo ip route-static 3.3.3.3 32 12.1.1.2
+ospf 1 router-id 1.1.1.1
+ area 0
+  network 12.1.1.0 0.0.0.255
+  network 1.1.1.1 0.0.0.0
+ quit
+quit</code></pre>
+<p class="code-label">R2 · 启用 OSPF</p>
+<pre data-lang="text"><code>ospf 1 router-id 2.2.2.2
+ area 0
+  network 12.1.1.0 0.0.0.255
+  network 23.1.1.0 0.0.0.255
+  network 2.2.2.2 0.0.0.0
+ quit
+quit</code></pre>
+<p class="code-label">R3 · 撤销静态路由并启用 OSPF</p>
+<pre data-lang="text"><code>undo ip route-static 12.1.1.0 24 23.1.1.2
+undo ip route-static 1.1.1.1 32 23.1.1.2
+ospf 1 router-id 3.3.3.3
+ area 0
+  network 23.1.1.0 0.0.0.255
+  network 3.3.3.3 0.0.0.0
+ quit
+quit</code></pre>
+<p>等待约 30–40 秒让邻居完成收敛，然后执行验证命令：</p>
+<pre data-lang="text"><code>display ospf peer brief
+display ip routing-table protocol ospf
+display ospf routing
+ping -a 1.1.1.1 3.3.3.3</code></pre>
+<table>
+<caption>表 5-7 任务 B 验证要点</caption>
+<thead>
+<tr><th>命令</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td><code>display ospf peer brief</code></td><td>R1 看到邻居 12.1.1.2（R2）为 Full；R2 看到 12.1.1.1 与 23.1.1.3 均为 Full；R3 看到 23.1.1.2 为 Full</td></tr>
+<tr><td><code>display ip routing-table protocol ospf</code></td><td>R1 出现 23.1.1.0/24、2.2.2.2/32、3.3.3.3/32，Proto 为 OSPF，Pre 为 10</td></tr>
+<tr><td><code>display ospf routing</code></td><td>列出 OSPF 计算出的目的网段、开销、下一跳与出接口</td></tr>
+<tr><td><code>ping -a 1.1.1.1 3.3.3.3</code></td><td>通，TTL=253，与静态路由结果一致</td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-5-6">5.6 破坏性验证与验收</h2>
+<table>
+<caption>表 5-8 实验 3 破坏性验证</caption>
+<thead>
+<tr><th>故意改坏什么</th><th>操作</th><th>预期现象</th><th>定位与原因</th></tr>
+</thead>
+<tbody>
+<tr><td>R2 的 OSPF 宣告</td><td>在 R2 的 area 0 下执行 <code>undo network 12.1.1.0 0.0.0.255</code></td><td>R1 与 R2 邻居消失，R1 ping 3.3.3.3 不通</td><td>R1 用 <code>display ospf peer brief</code> 看不到 R2；补回 network</td></tr>
+<tr><td>area ID</td><td>把 R2 的 area 0 改为 area 1（先删 area 0 下宣告，再在 area 1 重新宣告）</td><td>R1 与 R2 无法建立邻居</td><td>Hello 中的 area ID 不一致，报文被丢弃；两端 area 必须一致</td></tr>
+<tr><td>业务网段</td><td>删除 R2 的 LoopBack 0 接口地址</td><td>R1 ping 2.2.2.2 不通，但 ping 3.3.3.3 仍通</td><td>2.2.2.2/32 从 R1 的 OSPF 路由表消失，它只是业务地址，不影响转发</td></tr>
+<tr><td>静态路由（任务 A）</td><td>删除 R1 上 3.3.3.3/32 的静态路由</td><td>R1 ping 3.3.3.3 不通，但 ping 23.1.1.3 通</td><td>R1 只有 23.1.1.0/24 路由；R3 有回程路由，所以能到达 23.1.1.3</td></tr>
+</tbody>
+</table>
+<table>
+<caption>表 5-9 阶段 3 验收表</caption>
+<thead>
+<tr><th>序号</th><th>验收项</th><th>通过标准</th><th>自评</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>路由表阅读</td><td>能说出任意一条路由的 Proto、Pre、Cost、NextHop</td><td>☐</td></tr>
+<tr><td>2</td><td>静态路由</td><td>任务 A 中 R1 与 R3 的 LoopBack 双向 ping 通，TTL=253</td><td>☐</td></tr>
+<tr><td>3</td><td>OSPF 配置</td><td>任务 B 中三台路由器邻居均为 Full，R1 学到三条 OSPF 路由</td><td>☐</td></tr>
+<tr><td>4</td><td>排障能力</td><td>能通过 <code>display ospf peer brief</code> 状态判断故障方向</td><td>☐</td></tr>
+<tr><td>5</td><td>破坏性验证</td><td>四处破坏的现象与原因全部能独立解释</td><td>☐</td></tr>
+</tbody>
+</table>
+</div>
+<div class="chapter">
+<h1 id="ch-6">第 6 章 阶段 4：网关、DHCP 与安全</h1>
+<p>前面的实验里，PC 的地址都是手工填的，不同 VLAN 之间也不通。真实网络里，地址由 DHCP 自动分配，不同 VLAN 要经三层网关互通，出口还要用 ACL 控制谁能出去、用 NAT 让私网访问公网。这一章把这些能力全部挂到"网关"这一个角色上。</p>
+
+<h2 id="ch-6-1">6.1 阶段目标</h2>
+<p>完成本阶段后，你应当能配置单臂路由实现跨 VLAN 互通；能配置 DHCP 让 PC 自动获取地址；能用 ACL 限制访客网段；能用 Easy IP 让内网访问外网，用 NAT Server 把内网服务发布到外网。</p>
+<ul>
+<li>说清单臂路由两个必配命令的作用；</li>
+<li>用 <code>display ip interface brief</code> 与 PC 的 <code>ipconfig</code> 验证 DHCP；</li>
+<li>用 <code>display acl</code> 的匹配计数判断 ACL 是否生效；</li>
+<li>区分 Easy IP 与 NAT Server 的方向与用途。</li>
+</ul>
+
+<h2 id="ch-6-2">6.2 跨 VLAN 互通的两种做法</h2>
+<p>VLAN 隔离了二层广播域，不同 VLAN 之间要互通必须经过三层设备。常见两种做法：单臂路由与 Vlanif。</p>
+<table>
+<caption>表 6-1 单臂路由与 Vlanif 对比</caption>
+<thead>
+<tr><th>对比项</th><th>单臂路由（路由器子接口）</th><th>Vlanif（三层交换机）</th></tr>
+</thead>
+<tbody>
+<tr><td>使用设备</td><td>二层交换机 + 路由器</td><td>支持三层功能的交换机</td></tr>
+<tr><td>实现原理</td><td>一个物理口上用 <code>dot1q termination vid</code> 划出多个子接口，每个子接口是一个 VLAN 的网关</td><td>每个 VLAN 对应一个三层虚接口 Vlanif，作为该 VLAN 的网关</td></tr>
+<tr><td>网关位置</td><td>路由器子接口</td><td>三层交换机</td></tr>
+<tr><td>转发路径</td><td>同交换机不同 VLAN 的流量也要绕到路由器再回来</td><td>在交换机内部直接三层转发，性能更好</td></tr>
+<tr><td>适用场景</td><td>设备受限、VLAN 数量少，便于观察 802.1Q 与 ARP</td><td>企业网主流做法</td></tr>
+</tbody>
+</table>
+<p>Vlanif 的配法与单臂路由等价，只是把网关从子接口搬到交换机：在 S5700 上创建 <code>interface Vlanif 10</code> 并配 <code>ip address 192.168.10.254 24</code>，即可作为 VLAN 10 的网关。用 Vlanif 做网关时，交换机上还要配一条指向出口路由器的路由（或默认路由），否则跨 VLAN 能通但上不了外网。本教程后续实验统一用"二层交换 + 单臂路由"，这样 802.1Q、ARP、ACL、NAT 都在同一台路由器上，便于对照观察。</p>
+
+<h2 id="ch-6-3">6.3 单臂路由的关键配置</h2>
+<p>路由器子接口默认不处理带 VLAN 标签的帧，也不响应 ARP 广播，所以每个子接口必须配齐两行"开关"：</p>
+<p class="code-label">AR1 · 一个 VLAN 对应的子接口</p>
+<pre data-lang="text"><code>interface GigabitEthernet 0/0/0.10
+ dot1q termination vid 10
+ ip address 192.168.10.254 24
+ arp broadcast enable</code></pre>
+<p>三行命令各管一件事：<code>dot1q termination vid 10</code> 让子接口剥离和添加 VLAN 10 的标签；<code>ip address</code> 配置该 VLAN 的网关地址；<code>arp broadcast enable</code> 让子接口能够收发 ARP 广播。漏掉最后一行，最典型的症状是 PC 配了地址却 ping 不通网关。</p>
+<p class="warn">子接口没有物理接口那样的 up/down 状态，它依赖主接口（这里是 GE0/0/0）up。交换机与路由器之间的链路必须配成 Trunk 并放行需要互通的 VLAN，否则子接口根本收不到带对应标签的帧。配置顺序上，先确保 S1 的 Trunk 放行 10 和 20，再配子接口。</p>
+
+<h2 id="ch-6-4">6.4 DHCP：自动分配地址</h2>
+<p>DHCP 分四步完成一次租约：客户端广播 Discover（找服务器）→ 服务器回复 Offer（提供地址）→ 客户端发送 Request（选定地址）→ 服务器回复 ACK（确认）。路由器作为网关时可以直接充当 DHCP 服务器，常见两种地址池写法。</p>
+<table>
+<caption>表 6-2 接口地址池与全局地址池</caption>
+<thead>
+<tr><th>方式</th><th>配置位置</th><th>适合场景</th><th>关键命令</th></tr>
+</thead>
+<tbody>
+<tr><td>接口地址池</td><td>网关接口或子接口下</td><td>每个 VLAN 一个网段，最省事</td><td><code>dhcp select interface</code>（接口有 IP 即可分配同网段地址）</td></tr>
+<tr><td>全局地址池</td><td>系统视图 <code>ip pool 名称</code></td><td>需要集中管理、统一下发 DNS 与租期</td><td><code>network</code>、<code>gateway-list</code>、<code>dns-list</code>、<code>leased day</code>，接口下用 <code>dhcp select global</code></td></tr>
+</tbody>
+</table>
+<p>使用接口地址池的最小配置只需先全局开启 DHCP，再在子接口下声明：</p>
+<pre data-lang="text"><code>dhcp enable
+interface GigabitEthernet 0/0/0.10
+ dhcp select interface
+ dhcp server dns-list 223.5.5.5</code></pre>
+<p><code>dhcp enable</code> 必须在系统视图先执行，否则接口下的 <code>dhcp select</code> 不会生效。PC 侧把 IPv4 配置改为"DHCP"并点击"应用"，然后在命令行执行 <code>ipconfig</code>，即可看到拿到的地址、掩码、网关与租期。</p>
+
+<h2 id="ch-6-5">6.5 ACL：包过滤</h2>
+<p>ACL 是一组按顺序排列的规则：每条 rule 由"匹配条件 + 动作（permit 或 deny）"组成，报文从第一条开始匹配，命中即执行动作并停止后续匹配；所有规则都不匹配时，<code>traffic-filter</code> 默认放行。由此得到两条铁律：拒绝规则写在前面，宽泛的 permit 放在最后；规则的先后顺序决定结果，而不是规则的编号大小本身。</p>
+<table>
+<caption>表 6-3 ACL 的分类</caption>
+<thead>
+<tr><th>类型</th><th>编号范围</th><th>能匹配什么</th><th>典型用途</th></tr>
+</thead>
+<tbody>
+<tr><td>基本 ACL</td><td>2000–2999</td><td>仅源 IP 地址</td><td>NAT 匹配内网源网段、限制某网段访问</td></tr>
+<tr><td>高级 ACL</td><td>3000–3999</td><td>源 / 目的 IP、协议、源 / 目的端口</td><td>限制某网段访问某网段或某项服务</td></tr>
+</tbody>
+</table>
+<p>ACL 配好后要在接口上应用才生效：接口视图下用 <code>traffic-filter inbound acl 3000</code>（入方向）或 <code>outbound</code>（出方向）。入方向指进入该接口的流量。下面这段配置禁止访客网段 192.168.20.0/24 访问任何其他网段，挂在访客网关子接口的入方向：</p>
+<p class="code-label">AR1 · 访客网段访问控制</p>
+<pre data-lang="text"><code>acl number 3000
+ rule 1 permit udp source 0.0.0.0 0 destination 255.255.255.255 0 destination-port eq 67
+ rule 5 deny ip source 192.168.20.0 0.0.0.255
+ rule 10 permit ip
+interface GigabitEthernet 0/0/0.20
+ traffic-filter inbound acl 3000</code></pre>
+<p>第一条规则看起来多余，实际必须存在：访客 PC 通过 DHCP 获取地址时发出的 Discover 是目的地址 255.255.255.255、目的端口 67 的广播报文，同样会经过子接口的入方向 ACL。不放行它，新接入的访客会拿不到地址。这类"看似多余、实际必需"的规则，是 ACL 从会配到配对的分水岭。</p>
+<p>验证时执行 <code>display acl 3000</code>，关注每条规则的匹配计数（Matches）。计数增长说明流量确实命中了该规则；如果所有规则计数都是 0，先检查 ACL 是否应用到了正确的接口与方向。ACL 不匹配任何规则时默认放行，因此只写一条 deny 也能生效，但显式写出 <code>permit ip</code> 可读性更好。</p>
+
+<h2 id="ch-6-6">6.6 NAT：让私网访问公网</h2>
+<p>私有地址（10.0.0.0/8、172.16.0.0/12、192.168.0.0/16）不能在公网路由。NAT 在出口路由器上把私网源地址替换为公网地址并记录映射关系，回包到达时再换回私网地址。表 6-4 是三种常见形态。</p>
+<table>
+<caption>表 6-4 NAT 的三种形态</caption>
+<thead>
+<tr><th>形态</th><th>方向</th><th>作用</th><th>关键命令</th></tr>
+</thead>
+<tbody>
+<tr><td>Easy IP</td><td>内网 → 外网</td><td>直接用出口接口的公网 IP 做一对多转换，最常用</td><td><code>nat outbound 2000</code>（ACL 匹配允许转换的内网源网段）</td></tr>
+<tr><td>地址池 NAT</td><td>内网 → 外网</td><td>从多个公网地址中分配转换地址</td><td><code>nat outbound 2000 address-group 1</code></td></tr>
+<tr><td>NAT Server</td><td>外网 → 内网</td><td>把内网服务器端口映射到公网地址，发布服务</td><td><code>nat server protocol tcp global … inside …</code></td></tr>
+</tbody>
+</table>
+<p class="code-label">AR1 · Easy IP 与 NAT Server</p>
+<pre data-lang="text"><code>acl number 2000
+ rule 5 permit source 192.168.10.0 0.0.0.255
+interface GigabitEthernet 0/0/1
+ ip address 202.100.1.2 24
+ nat outbound 2000
+ nat server protocol tcp global current-interface 8080 inside 192.168.10.100 80</code></pre>
+<p>ACL 2000 决定"哪些内网地址允许被转换"；<code>nat outbound</code> 挂在出口接口上，不引用地址池即为 Easy IP，转换后的源地址就是该接口的 202.100.1.2。<code>nat server</code> 一行把公网接口的 8080 端口映射到内网服务器 192.168.10.100 的 80 端口，外部访问 202.100.1.2:8080 即等价于访问内网服务器的 Web 服务。</p>
+
+<h2 id="ch-6-7">6.7 必做实验 4A：单臂路由与 DHCP</h2>
+<p>实验 4A 只做单臂路由与 DHCP，先把"PC 能自动拿到地址并跨 VLAN 互通"这一步做稳；确认网关、地址池、ARP 都正常后，再进入 4B 叠加 ACL 与 NAT。</p>
+<h3>拓扑与地址规划</h3>
+<table>
+<caption>表 6-5 实验 4A 拓扑与地址规划</caption>
+<thead>
+<tr><th>设备</th><th>接口</th><th>连接 / 所属 VLAN</th><th>地址与角色</th></tr>
+</thead>
+<tbody>
+<tr><td>S1</td><td>GE0/0/1</td><td>Access VLAN 10 → PC1</td><td>—</td></tr>
+<tr><td>S1</td><td>GE0/0/2</td><td>Access VLAN 20 → PC2</td><td>—</td></tr>
+<tr><td>S1</td><td>GE0/0/24</td><td>Trunk → AR1 GE0/0/0</td><td>放行 VLAN 10、20</td></tr>
+<tr><td>AR1</td><td>GE0/0/0.10</td><td>VLAN 10 网关</td><td>192.168.10.254/24，DHCP</td></tr>
+<tr><td>AR1</td><td>GE0/0/0.20</td><td>VLAN 20 网关</td><td>192.168.20.254/24，DHCP</td></tr>
+<tr><td>PC1 / PC2</td><td>网卡</td><td>分别接 VLAN 10 / 20</td><td>IPv4 配置选 DHCP</td></tr>
+</tbody>
+</table>
+<h3>配置步骤</h3>
+<p class="code-label">S1 · VLAN 与 Trunk</p>
+<pre data-lang="text"><code>system-view
+sysname S1
+vlan batch 10 20
+interface GigabitEthernet 0/0/1
+ port link-type access
+ port default vlan 10
+interface GigabitEthernet 0/0/2
+ port link-type access
+ port default vlan 20
+interface GigabitEthernet 0/0/24
+ port link-type trunk
+ port trunk allow-pass vlan 10 20
+quit</code></pre>
+<p class="code-label">AR1 · 子接口网关与 DHCP</p>
+<pre data-lang="text"><code>system-view
+sysname AR1
+dhcp enable
+interface GigabitEthernet 0/0/0.10
+ dot1q termination vid 10
+ ip address 192.168.10.254 24
+ arp broadcast enable
+ dhcp select interface
+interface GigabitEthernet 0/0/0.20
+ dot1q termination vid 20
+ ip address 192.168.20.254 24
+ arp broadcast enable
+ dhcp select interface
+quit</code></pre>
+<h3>验证</h3>
+<table>
+<caption>表 6-6 实验 4A 验证要点</caption>
+<thead>
+<tr><th>测试</th><th>命令 / 操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>PC1 获取地址</td><td>PC 配置选 DHCP 并应用，命令行 <code>ipconfig</code></td><td>得到 192.168.10.x/24，网关 192.168.10.254</td></tr>
+<tr><td>PC2 获取地址</td><td>同上</td><td>得到 192.168.20.x/24，网关 192.168.20.254</td></tr>
+<tr><td>网关可达</td><td>PC1 <code>ping 192.168.10.254</code></td><td>通，TTL=255</td></tr>
+<tr><td>跨 VLAN 互通</td><td>PC1 <code>ping 192.168.20.1</code></td><td>通，TTL=127，流量经 AR1 子接口转发</td></tr>
+<tr><td>子接口状态</td><td>AR1 <code>display ip interface brief</code></td><td>GE0/0/0.10 与 GE0/0/0.20 均为 up/up 且地址正确</td></tr>
+<tr><td>ARP 学习</td><td>AR1 <code>display arp</code></td><td>能看到两台 PC 的 IP 与 MAC 映射</td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-6-8">6.8 必做实验 4B：ACL、Easy IP 与 NAT Server</h2>
+<p>在实验 4A 的拓扑上增加三台设备：AR1 的 GE0/0/1 连接一台新路由器 AR2（模拟运营商 ISP），AR2 的 GE0/0/1 连接一台 Client（模拟外网主机），S1 的 GE0/0/5 连接一台 Server（内网 Web 服务器，属于 VLAN 10）。</p>
+<table>
+<caption>表 6-7 实验 4B 新增设备与地址</caption>
+<thead>
+<tr><th>设备</th><th>接口</th><th>地址</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>AR1</td><td>GE0/0/1</td><td>202.100.1.2/24</td><td>出口接口，NAT 在此进行</td></tr>
+<tr><td>AR2（ISP）</td><td>GE0/0/0</td><td>202.100.1.1/24</td><td>连接 AR1</td></tr>
+<tr><td>AR2（ISP）</td><td>GE0/0/1</td><td>202.100.2.1/24</td><td>连接外网 Client</td></tr>
+<tr><td>外网 Client</td><td>网卡</td><td>202.100.2.10/24，网关 202.100.2.1</td><td>模拟互联网主机</td></tr>
+<tr><td>内网 Server</td><td>网卡，接 S1 GE0/0/5</td><td>192.168.10.100/24，网关 192.168.10.254</td><td>开启 HTTP 服务，属 VLAN 10</td></tr>
+</tbody>
+</table>
+<p class="code-label">S1 · 为服务器增加一个 VLAN 10 端口</p>
+<pre data-lang="text"><code>interface GigabitEthernet 0/0/5
+ port link-type access
+ port default vlan 10
+quit</code></pre>
+<p class="code-label">AR1 · 在 4A 配置基础上增加 ACL 与 NAT</p>
+<pre data-lang="text"><code>system-view
+interface GigabitEthernet 0/0/1
+ ip address 202.100.1.2 24
+quit
+acl number 3000
+ rule 1 permit udp source 0.0.0.0 0 destination 255.255.255.255 0 destination-port eq 67
+ rule 5 deny ip source 192.168.20.0 0.0.0.255
+ rule 10 permit ip
+quit
+interface GigabitEthernet 0/0/0.20
+ traffic-filter inbound acl 3000
+quit
+acl number 2000
+ rule 5 permit source 192.168.10.0 0.0.0.255
+quit
+interface GigabitEthernet 0/0/1
+ nat outbound 2000
+ nat server protocol tcp global current-interface 8080 inside 192.168.10.100 80
+quit</code></pre>
+<p class="code-label">AR2 · 模拟运营商，只配接口地址</p>
+<pre data-lang="text"><code>system-view
+sysname ISP
+interface GigabitEthernet 0/0/0
+ ip address 202.100.1.1 24
+quit
+interface GigabitEthernet 0/0/1
+ ip address 202.100.2.1 24
+quit</code></pre>
+<p>内网 Server 设备在"基础配置"里填好地址与网关，并在"服务配置"中开启 HttpServer、指定一个包含测试页面的根目录。验证 NAT Server 时，在外网 Client 的 HttpClient 页面访问 <code>http://202.100.1.2:8080</code>。如果所用 eNSP 版本没有 Server 或 Client 设备，可只完成 Easy IP 与 ACL 两部分验收，NAT Server 的命令保留备用。</p>
+<table>
+<caption>表 6-8 实验 4B 验证要点</caption>
+<thead>
+<tr><th>测试</th><th>操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>研发访问外网</td><td>PC1 <code>ping 202.100.2.10</code></td><td>通，源地址被 Easy IP 转换为 202.100.1.2</td></tr>
+<tr><td>访客访问外网</td><td>PC2 <code>ping 202.100.2.10</code></td><td>不通，被 ACL 3000 拒绝</td></tr>
+<tr><td>访客访问内网</td><td>PC2 <code>ping 192.168.10.100</code></td><td>不通，访客只允许通过 DHCP</td></tr>
+<tr><td>外网访问内网服务</td><td>Client 访问 <code>http://202.100.1.2:8080</code></td><td>返回内网 Server 的测试页面</td></tr>
+<tr><td>ACL 命中</td><td>AR1 <code>display acl 3000</code></td><td>rule 5 的匹配计数随访客测试而增长</td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-6-9">6.9 破坏性验证与验收</h2>
+<table>
+<caption>表 6-9 实验 4 破坏性验证</caption>
+<thead>
+<tr><th>故意改坏什么</th><th>预期现象</th><th>原因与修复</th></tr>
+</thead>
+<tbody>
+<tr><td>删除子接口的 <code>arp broadcast enable</code></td><td>该 VLAN 的 PC ping 不通网关，DHCP 也可能失败</td><td>子接口不处理 ARP 广播；补回命令</td></tr>
+<tr><td>把 <code>dot1q termination vid 10</code> 写成 100</td><td>VLAN 10 的 PC 全部不通</td><td>标签与子接口不匹配，帧被丢弃；改回 10</td></tr>
+<tr><td>把 ACL 3000 的 <code>permit ip</code> 序号改到 deny 之前</td><td>访客又能 ping 通外网</td><td>命中即停，permit 先匹配；把 deny 写在前面</td></tr>
+<tr><td>删除 <code>nat outbound 2000</code></td><td>PC1 ping 202.100.2.10 与 202.100.1.1 不通，但 ping 202.100.1.2 通</td><td>私网源地址未转换，回包无处可去；202.100.1.2 是 AR1 自身接口，能直接回包</td></tr>
+<tr><td>把 NAT Server 的 inside 端口写成 8081</td><td>外网访问 8080 失败</td><td>内网服务器监听的是 80，映射端口要与真实端口一致</td></tr>
+</tbody>
+</table>
+<table>
+<caption>表 6-10 阶段 4 验收表</caption>
+<thead>
+<tr><th>序号</th><th>验收项</th><th>通过标准</th><th>自评</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>单臂路由</td><td>实验 4A 中 PC1 与 PC2 跨 VLAN 互通</td><td>☐</td></tr>
+<tr><td>2</td><td>DHCP</td><td>两台 PC 均通过 DHCP 获取正确地址、掩码与网关</td><td>☐</td></tr>
+<tr><td>3</td><td>ACL</td><td>访客被拒绝，且 <code>display acl 3000</code> 计数有增长</td><td>☐</td></tr>
+<tr><td>4</td><td>Easy IP</td><td>研发 PC 能访问外网 Client</td><td>☐</td></tr>
+<tr><td>5</td><td>NAT Server</td><td>外网 Client 通过 202.100.1.2:8080 访问内网网页</td><td>☐</td></tr>
+<tr><td>6</td><td>破坏性验证</td><td>五处破坏的现象与原因全部能独立解释</td><td>☐</td></tr>
+</tbody>
+</table>
+</div>
+<div class="chapter">
+<h1 id="ch-7">第 7 章 阶段 5：综合实战——小型企业网</h1>
+<p>前面的实验每次只练一个技术点。真实网络里，VLAN、Trunk、单臂路由、DHCP、OSPF、ACL、NAT 是叠在一起工作的：一个包从 PC 出发，要依次穿过二层转发、网关、路由、策略检查，最后才被转换出去。本章用一个完整的小型企业网把这些技术串起来。</p>
+
+<h2 id="ch-7-1">7.1 需求与验收标准</h2>
+<p>一家小型公司有研发部、访客区、服务器区和一个分支机构。需求清单既是设计依据，也是最后的验收标准，见表 7-1。</p>
+<table>
+<caption>表 7-1 小型企业网需求清单</caption>
+<thead>
+<tr><th>编号</th><th>需求</th><th>验收方式</th></tr>
+</thead>
+<tbody>
+<tr><td>R1</td><td>研发部 192.168.10.0/24 自动获取地址，并可访问互联网</td><td>PC1 通过 DHCP 拿到地址，ping 通外网 Client</td></tr>
+<tr><td>R2</td><td>访客区 192.168.20.0/24 自动获取地址，禁止访问互联网与研发网段</td><td>PC2 拿到地址，ping 外网与研发 PC 均不通</td></tr>
+<tr><td>R3</td><td>分支机构 192.168.40.0/24 与总部研发网段互通</td><td>PC3 ping 通 PC1 与总部服务器</td></tr>
+<tr><td>R4</td><td>外网可访问总部 Web 服务器 192.168.10.100:80</td><td>外网 Client 访问 202.100.1.2:8080 成功</td></tr>
+<tr><td>R5</td><td>访客区与分支机构之间互相隔离</td><td>PC3 ping PC2 不通</td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-7-2">7.2 网络拓扑与地址规划</h2>
+<p>拓扑按三层描述：接入层 S1 负责 VLAN 划分与 Trunk 上联；总部出口 AR1 负责单臂路由网关、DHCP、OSPF、ACL 与 NAT；AR2 模拟运营商，只配接口地址；分支路由器 R3 通过 192.168.13.0/24 这条点到点链路与 AR1 建立 OSPF 邻居。Server 与研发 PC 同在 VLAN 10，Client 位于运营商一侧的 202.100.2.0/24 网段。</p>
+<table>
+<caption>表 7-2 设备与接口规划</caption>
+<thead>
+<tr><th>设备</th><th>接口</th><th>连接对象</th><th>地址与配置</th></tr>
+</thead>
+<tbody>
+<tr><td>S1</td><td>GE0/0/1</td><td>PC1（研发）</td><td>Access VLAN 10</td></tr>
+<tr><td>S1</td><td>GE0/0/2</td><td>PC2（访客）</td><td>Access VLAN 20</td></tr>
+<tr><td>S1</td><td>GE0/0/5</td><td>Server（Web）</td><td>Access VLAN 10</td></tr>
+<tr><td>S1</td><td>GE0/0/24</td><td>AR1 GE0/0/0</td><td>Trunk，放行 VLAN 10、20</td></tr>
+<tr><td>AR1</td><td>GE0/0/0.10</td><td>研发网关</td><td>192.168.10.254/24，DHCP</td></tr>
+<tr><td>AR1</td><td>GE0/0/0.20</td><td>访客网关</td><td>192.168.20.254/24，DHCP</td></tr>
+<tr><td>AR1</td><td>GE0/0/1</td><td>AR2 GE0/0/0</td><td>202.100.1.2/24，NAT 出口</td></tr>
+<tr><td>AR1</td><td>GE0/0/2</td><td>R3 GE0/0/0</td><td>192.168.13.1/24，OSPF</td></tr>
+<tr><td>R3</td><td>GE0/0/0</td><td>AR1 GE0/0/2</td><td>192.168.13.2/24，OSPF</td></tr>
+<tr><td>R3</td><td>GE0/0/1</td><td>PC3（分支）</td><td>192.168.40.254/24，DHCP</td></tr>
+<tr><td>R3</td><td>LoopBack 0</td><td>—</td><td>3.3.3.3/32</td></tr>
+<tr><td>AR2（ISP）</td><td>GE0/0/0</td><td>AR1 GE0/0/1</td><td>202.100.1.1/24</td></tr>
+<tr><td>AR2（ISP）</td><td>GE0/0/1</td><td>外网 Client</td><td>202.100.2.1/24</td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-7-3">7.3 配置步骤</h2>
+<p>按"先二层、再网关与地址、再路由、最后策略"的顺序配置。每完成一段，就用 <code>display</code> 命令确认一次，不要等全部配完再回头排错。</p>
+<h3>步骤 1：S1 的 VLAN 与 Trunk</h3>
+<p class="code-label">S1 · 完整配置</p>
+<pre data-lang="text"><code>system-view
+sysname S1
+vlan batch 10 20
+interface GigabitEthernet 0/0/1
+ port link-type access
+ port default vlan 10
+interface GigabitEthernet 0/0/2
+ port link-type access
+ port default vlan 20
+interface GigabitEthernet 0/0/5
+ port link-type access
+ port default vlan 10
+interface GigabitEthernet 0/0/24
+ port link-type trunk
+ port trunk allow-pass vlan 10 20
+quit</code></pre>
+<h3>步骤 2：AR1 的网关、DHCP 与 OSPF</h3>
+<p class="code-label">AR1（上）· 子接口、接口地址、OSPF 与默认路由</p>
+<pre data-lang="text"><code>system-view
+sysname AR1
+dhcp enable
+interface GigabitEthernet 0/0/0.10
+ dot1q termination vid 10
+ ip address 192.168.10.254 24
+ arp broadcast enable
+ dhcp select interface
+interface GigabitEthernet 0/0/0.20
+ dot1q termination vid 20
+ ip address 192.168.20.254 24
+ arp broadcast enable
+ dhcp select interface
+interface GigabitEthernet 0/0/1
+ ip address 202.100.1.2 24
+interface GigabitEthernet 0/0/2
+ ip address 192.168.13.1 24
+quit
+ospf 1 router-id 1.1.1.1
+ area 0
+  network 192.168.10.0 0.0.0.255
+  network 192.168.13.0 0.0.0.255
+ quit
+quit
+ip route-static 0.0.0.0 0.0.0.0 202.100.1.1</code></pre>
+<p>注意 OSPF 只宣告了研发网段 192.168.10.0/24 与互联链路 192.168.13.0/24，没有宣告访客网段 192.168.20.0/24。这是有意为之：分支路由器学不到去访客区的路由，需求 R5 的隔离就同时由路由和 ACL 两层保证。默认路由指向运营商，但不需要引入 OSPF，因为分支只需要访问总部内网。</p>
+<h3>步骤 3：AR1 的 ACL 与 NAT</h3>
+<p class="code-label">AR1（下）· 访客控制与出口地址转换</p>
+<pre data-lang="text"><code>acl number 3000
+ rule 1 permit udp source 0.0.0.0 0 destination 255.255.255.255 0 destination-port eq 67
+ rule 5 deny ip source 192.168.20.0 0.0.0.255
+ rule 10 permit ip
+quit
+interface GigabitEthernet 0/0/0.20
+ traffic-filter inbound acl 3000
+quit
+acl number 2000
+ rule 5 permit source 192.168.10.0 0.0.0.255
+quit
+interface GigabitEthernet 0/0/1
+ nat outbound 2000
+ nat server protocol tcp global current-interface 8080 inside 192.168.10.100 80
+quit</code></pre>
+<h3>步骤 4：分支路由器 R3</h3>
+<p class="code-label">R3 · 分支网关、DHCP 与 OSPF</p>
+<pre data-lang="text"><code>system-view
+sysname R3
+dhcp enable
+interface GigabitEthernet 0/0/0
+ ip address 192.168.13.2 24
+interface GigabitEthernet 0/0/1
+ ip address 192.168.40.254 24
+ dhcp select interface
+interface LoopBack 0
+ ip address 3.3.3.3 32
+quit
+ospf 1 router-id 3.3.3.3
+ area 0
+  network 192.168.13.0 0.0.0.255
+  network 192.168.40.0 0.0.0.255
+  network 3.3.3.3 0.0.0.0
+ quit
+quit</code></pre>
+<h3>步骤 5：运营商路由器 AR2</h3>
+<p class="code-label">AR2 · 只配接口地址，不需要任何回内网的路由</p>
+<pre data-lang="text"><code>system-view
+sysname ISP
+interface GigabitEthernet 0/0/0
+ ip address 202.100.1.1 24
+interface GigabitEthernet 0/0/1
+ ip address 202.100.2.1 24
+quit</code></pre>
+<p>AR2 上看不到任何 192.168.x.x 的路由，它只认 202.100.1.2。这正是 NAT 的意义：私网拓扑对运营商完全透明。终端侧：PC1、PC2、PC3 的 IPv4 配置全部选 DHCP；Server 配静态地址 192.168.10.100/24、网关 192.168.10.254；外网 Client 配 202.100.2.10/24、网关 202.100.2.1。</p>
+
+<h2 id="ch-7-4">7.4 端到端验收</h2>
+<table>
+<caption>表 7-3 综合实验验收清单</caption>
+<thead>
+<tr><th>需求</th><th>操作</th><th>预期结果</th></tr>
+</thead>
+<tbody>
+<tr><td>R1 研发上网</td><td>PC1 用 DHCP 获取地址后 <code>ping 202.100.2.10</code></td><td>通，AR1 上源地址被转换为 202.100.1.2</td></tr>
+<tr><td>R2 访客隔离</td><td>PC2 用 DHCP 获取地址后 ping 202.100.2.10、ping PC1</td><td>均不通；<code>display acl 3000</code> 计数增长</td></tr>
+<tr><td>R3 分支互通</td><td>PC3 <code>ping</code> PC1 与 192.168.10.100</td><td>通</td></tr>
+<tr><td>R4 外网发布</td><td>Client 访问 <code>http://202.100.1.2:8080</code></td><td>返回总部服务器页面</td></tr>
+<tr><td>R5 访客与分支隔离</td><td>PC3 <code>ping</code> PC2</td><td>不通，R3 路由表里没有 192.168.20.0/24</td></tr>
+<tr><td>OSPF 状态</td><td>AR1 与 R3 执行 <code>display ospf peer brief</code></td><td>双方邻居状态均为 Full</td></tr>
+<tr><td>分支路由</td><td>R3 执行 <code>display ip routing-table protocol ospf</code></td><td>学到 192.168.10.0/24，下一跳 192.168.13.1</td></tr>
+<tr><td>NAT 会话</td><td>AR1 执行 <code>display nat session all</code></td><td>能看到 192.168.10.x 与 202.100.2.10 之间的转换记录</td></tr>
+</tbody>
+</table>
+<p>部分 VRP 版本默认不记录 NAT 会话表，若 <code>display nat session all</code> 没有输出，以 ACL 匹配计数与端到端连通性结果为准，不影响验收结论。每通过一项就在表 7-3 上打勾；任何一项不通过，回到对应的步骤用 <code>display current-configuration</code> 对照本章命令逐行核查。</p>
+
+<h2 id="ch-7-5">7.5 独立复现与思考题</h2>
+<p>验收通过后，合上手册做一次独立复现：拿一张空白纸，30 分钟内画出拓扑并标出 VLAN 与地址，写出配置顺序，独立敲完所有命令，再用表 7-3 逐项自测。卡住的命令不要立刻翻书，先自己用 <code>display</code> 找证据，超过 5 分钟再对照，并把卡点记入实验日志。</p>
+<p>下面三个变体用来检验是否真正理解，而不是背下了命令：</p>
+<ul>
+<li>若要求访客区"可以访问互联网，但不能访问研发网段"，ACL 与 NAT 的 ACL 2000 分别要怎么改？</li>
+<li>若把 AR1 与 R3 之间的 OSPF 换成静态路由，AR1 与 R3 各需要几条路由、下一跳分别是什么？</li>
+<li>若新增 VLAN 30 财务部（192.168.30.0/24），S1、AR1 以及 OSPF 宣告各要改哪些配置？</li>
+</ul>
+</div>
+
+<div class="chapter">
+<h1 id="ch-8">第 8 章 阶段 6：排错方法与故障演练</h1>
+<p>配通一次不难，难的是不通时能在几分钟内定位到具体设备与接口。排错不是靠经验猜，而是按固定顺序收集证据、逐个排除。本章给出排错原则、8 个故障注入演练和一份十问检查清单。</p>
+
+<h2 id="ch-8-1">8.1 排错三原则</h2>
+<p>第一，先看现象再动手，用 <code>display</code> 命令拿证据，不凭印象改配置；第二，一次只改一个变量，改完立即复测，否则不知道是哪一处起了作用；第三，从下往上按层排查，底层不通时不要怀疑上层策略。</p>
+<ul>
+<li>先本机：PC 的地址、掩码、网关是否配对，是否点过"应用"；</li>
+<li>再本段：接口是否 up，VLAN 与 Trunk 是否放行；</li>
+<li>再跨段：去程与回程路由是否都在路由表里；</li>
+<li>最后策略：ACL 是否误拦，NAT 是否转换，服务器端口是否真实监听。</li>
+</ul>
+
+<h2 id="ch-8-2">8.2 八个故障注入演练</h2>
+<p>在阶段 5 的综合拓扑上依次注入表 8-1 的故障。每个故障只做一处改动，先观察现象、写下你的判断，再用定位命令验证，最后恢复配置。表中的"根因与修复"就是答案，建议遮住最后一列练习。</p>
+<table>
+<caption>表 8-1 故障注入演练（第 5 列可先遮住）</caption>
+<thead>
+<tr><th>序号</th><th>注入的故障</th><th>现象</th><th>关键定位命令</th><th>根因与修复</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>删除 S1 GE0/0/24 的 <code>port trunk allow-pass vlan 10 20</code></td><td>所有 PC 拿不到地址，手工配地址也 ping 不通网关</td><td><code>display port vlan</code> 查看 Trunk VLAN List</td><td>Trunk 默认只放行 VLAN 1；补回 allow-pass 命令</td></tr>
+<tr><td>2</td><td>删除 AR1 GE0/0/0.10 的 <code>arp broadcast enable</code></td><td>研发 PC ping 不通网关，DHCP 失败</td><td><code>display current-configuration interface GigabitEthernet 0/0/0.10</code></td><td>子接口不处理 ARP 广播；补回命令</td></tr>
+<tr><td>3</td><td>把 AR1 GE0/0/0.20 的 <code>dot1q termination vid 20</code> 改为 vid 2</td><td>访客 PC 拿不到地址、ping 不通网关，研发不受影响</td><td>同上，查看 0/0/0.20 的 vid 值</td><td>子接口不识别 VLAN 20 标签；改回 20</td></tr>
+<tr><td>4</td><td>把 ACL 3000 的 <code>permit ip</code> 调到 deny 之前（编号改小）</td><td>访客 PC 可以 ping 通外网</td><td><code>display acl 3000</code> 看命中计数</td><td>ACL 自上而下命中即停；把 deny 规则排在前面</td></tr>
+<tr><td>5</td><td>删除 AR1 GE0/0/1 的 <code>nat outbound 2000</code></td><td>研发 PC ping 202.100.2.10 与 202.100.1.1 不通，ping 202.100.1.2 通</td><td><code>display current-configuration interface GigabitEthernet 0/0/1</code></td><td>源地址未转换，回包回不来；补回 nat outbound</td></tr>
+<tr><td>6</td><td>删除 AR1 的 <code>nat server</code> 那一行</td><td>外网 Client 访问 8080 超时，内网 PC1 可正常打开服务器页面</td><td>同上，检查 nat server 配置</td><td>没有公网到私网的静态映射；补回映射，并核对 8080 与 80</td></tr>
+<tr><td>7</td><td>把 R3 的 OSPF area 0 改为 area 1（先删后建）</td><td>分支 PC3 无法访问总部，<code>display ospf peer brief</code> 看不到邻居</td><td>两端 <code>display ospf peer brief</code></td><td>Hello 中 area ID 不一致，邻居无法建立；两端 area 改回一致</td></tr>
+<tr><td>8</td><td>删除 AR1 OSPF area 0 中的 <code>network 192.168.10.0 0.0.0.255</code></td><td>OSPF 邻居仍为 Full，但 PC3 ping 不通 PC1 与服务器，研发上网正常</td><td>R3 <code>display ip routing-table protocol ospf</code> 无 192.168.10.0/24</td><td>邻居正常但网段未宣告，分支没有去程路由；补回 network</td></tr>
+</tbody>
+</table>
+<p>第 7 个与第 8 个故障要放在一起体会：同样是分支不通，前者是邻居没建立，后者是邻居正常但路由没宣告。定位时先看邻居是否 Full，再看路由表里有没有对应网段，两步就能区分。</p>
+
+<h2 id="ch-8-3">8.3 排错十问检查清单</h2>
+<p>遇到"不通"时，从第 1 问开始按顺序排查，每一问都用命令拿证据，不要跳步。</p>
+<table>
+<caption>表 8-2 排错十问</caption>
+<thead>
+<tr><th>序号</th><th>检查问题</th><th>在哪看 / 命令</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>PC 的地址、掩码、网关是否正确，是否点过"应用"？</td><td>PC 命令行 <code>ipconfig</code></td></tr>
+<tr><td>2</td><td>PC 能否 ping 通本网段网关？</td><td>PC <code>ping 网关地址</code></td></tr>
+<tr><td>3</td><td>交换机端口是否 up，VLAN 是否划对？</td><td><code>display vlan</code>、<code>display port vlan</code></td></tr>
+<tr><td>4</td><td>Trunk 是否放行了所需 VLAN？</td><td><code>display port vlan</code> 查看 Trunk VLAN List</td></tr>
+<tr><td>5</td><td>子接口是否配置了 dot1q termination vid 与 arp broadcast enable？</td><td><code>display current-configuration interface GigabitEthernet 0/0/0.10</code></td></tr>
+<tr><td>6</td><td>路由器接口与子接口地址是否与 PC 网关一致？</td><td><code>display ip interface brief</code></td></tr>
+<tr><td>7</td><td>路由表里去程与回程路由是否都有？</td><td><code>display ip routing-table</code></td></tr>
+<tr><td>8</td><td>OSPF 邻居是否 Full，该宣告的网段是否都宣告了？</td><td><code>display ospf peer brief</code>、<code>display ospf routing</code></td></tr>
+<tr><td>9</td><td>ACL 顺序、方向是否正确，是否有命中计数？</td><td><code>display acl 3000</code></td></tr>
+<tr><td>10</td><td>NAT 是否配置，ACL 2000 是否放行源网段，映射端口是否与服务器一致？</td><td><code>display current-configuration interface GigabitEthernet 0/0/1</code></td></tr>
+</tbody>
+</table>
+
+<h2 id="ch-8-4">8.4 结课之后学什么</h2>
+<p>走完这本书，你已经具备小型企业网从规划到排错的完整闭环。继续深入可以按三个方向展开，每个方向都建议先在 eNSP 里做出可验证的实验，再看文档：</p>
+<ul>
+<li>交换进阶：Hybrid 接口、MSTP 多实例、端口安全、DHCP Snooping；</li>
+<li>路由进阶：OSPF 多区域与虚链路、路由重分发、BGP 入门；</li>
+<li>安全与高可用：防火墙安全策略、IPsec、VRRP 网关冗余。</li>
+</ul>
+<p>最后一条建议：把第 7 章的拓扑作为你的"练兵场"，每学一个新特性就加到这个拓扑上，观察它影响哪些既有流量。能说清"加了这个配置，哪些通、哪些不通、为什么"，比再背一百条命令都管用。</p>
+</div>
+<div class="chapter">
+<h1 id="app-a">附录 A 常用命令速查</h1>
+<p>下表按使用场景归类全书出现的命令，方便实验时快速翻查。命令均在 AR2220 与 S5700 的系统视图或接口视图下验证过语法，个别参数随 VRP 版本略有差异。</p>
+<table>
+<caption>表 A-1 eNSP 常用命令速查</caption>
+<thead>
+<tr><th>场景</th><th>命令</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>基本操作</td><td><code>system-view</code>、<code>quit</code>、<code>return</code>、<code>save</code></td><td>进入系统视图、退回上一级、直接回用户视图、保存配置</td></tr>
+<tr><td>接口查看</td><td><code>display ip interface brief</code></td><td>查看接口地址与 up/up 状态</td></tr>
+<tr><td>配置查看</td><td><code>display current-configuration</code>、<code>display this</code></td><td>查看当前配置或当前视图下的配置</td></tr>
+<tr><td>VLAN 配置</td><td><code>vlan batch 10 20</code></td><td>批量创建 VLAN</td></tr>
+<tr><td>Access 口</td><td><code>port link-type access</code>、<code>port default vlan 10</code></td><td>把端口划入指定 VLAN</td></tr>
+<tr><td>Trunk 口</td><td><code>port link-type trunk</code>、<code>port trunk allow-pass vlan 10 20</code></td><td>配置 Trunk 并显式放行 VLAN</td></tr>
+<tr><td>VLAN 查看</td><td><code>display vlan</code>、<code>display port vlan</code></td><td>查看 VLAN 成员与端口链路类型</td></tr>
+<tr><td>STP 与聚合</td><td><code>display stp brief</code>、<code>display eth-trunk 1</code></td><td>查看端口角色/状态与聚合组成员</td></tr>
+<tr><td>路由表</td><td><code>display ip routing-table</code>、<code>display ip routing-table protocol ospf</code></td><td>查看全部路由或指定协议路由</td></tr>
+<tr><td>静态路由</td><td><code>ip route-static 目标网络 掩码 下一跳</code></td><td>默认路由写 <code>0.0.0.0 0.0.0.0</code></td></tr>
+<tr><td>OSPF</td><td><code>ospf 1 router-id 1.1.1.1</code>、<code>area 0</code>、<code>network 网段 反掩码</code></td><td>启动 OSPF 并宣告网段</td></tr>
+<tr><td>OSPF 查看</td><td><code>display ospf peer brief</code>、<code>display ospf routing</code></td><td>查看邻居状态与 OSPF 路由</td></tr>
+<tr><td>单臂路由</td><td><code>dot1q termination vid 10</code>、<code>arp broadcast enable</code></td><td>子接口剥离标签、收发 ARP 广播</td></tr>
+<tr><td>DHCP</td><td><code>dhcp enable</code>、<code>dhcp select interface</code></td><td>全局开启并在接口使用地址池</td></tr>
+<tr><td>ACL 配置</td><td><code>acl number 3000</code>、<code>rule 5 deny ip source 网段 反掩码</code></td><td>创建规则；<code>traffic-filter inbound acl 3000</code> 应用</td></tr>
+<tr><td>ACL 查看</td><td><code>display acl 3000</code></td><td>查看规则与匹配计数</td></tr>
+<tr><td>NAT</td><td><code>nat outbound 2000</code>、<code>nat server protocol tcp global current-interface 8080 inside 192.168.10.100 80</code></td><td>Easy IP 与端口映射</td></tr>
+<tr><td>连通测试</td><td><code>ping -a 1.1.1.1 3.3.3.3</code>、<code>tracert 3.3.3.3</code></td><td>带源地址 ping、查看路径</td></tr>
+<tr><td>ARP 查看</td><td><code>display arp</code></td><td>查看设备学习到的 IP 与 MAC 映射</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="chapter">
+<h1 id="app-b">附录 B 全书验收总表</h1>
+<p>把这张表打印出来贴在桌边，每完成一个阶段就勾一项，自评不过关的条目回到对应章节重做实验。</p>
+<table>
+<caption>表 B-1 各阶段核心验收项汇总</caption>
+<thead>
+<tr><th>阶段</th><th>核心验收项</th><th>通过标准</th><th>自评</th></tr>
+</thead>
+<tbody>
+<tr><td>0 环境准备</td><td>启动与首次互通</td><td>AR2220 正常启动；PC1 与 PC2 跨网段双向 ping 通</td><td>☐</td></tr>
+<tr><td>1 网络基础</td><td>子网计算与掩码实验</td><td>五道子网题至少对四道；实验 1 三步现象与解释正确</td><td>☐</td></tr>
+<tr><td>1 网络基础</td><td>ARP 原理</td><td>能讲清跨网段 ping 中每次 ARP 的目标与作用</td><td>☐</td></tr>
+<tr><td>2 交换技术</td><td>VLAN 与 Trunk</td><td>同 VLAN 跨交换机通、不同 VLAN 不通；能定位 Trunk 问题</td><td>☐</td></tr>
+<tr><td>2 交换技术</td><td>STP 与 Eth-Trunk</td><td>能解释 ALTE 成因；选做部分完成 LACP 聚合验证</td><td>☐</td></tr>
+<tr><td>3 路由技术</td><td>静态路由</td><td>任务 A 中 R1 与 R3 LoopBack 互通，TTL=253</td><td>☐</td></tr>
+<tr><td>3 路由技术</td><td>OSPF 单区域</td><td>任务 B 中邻居全为 Full，R1 学到三条 OSPF 路由</td><td>☐</td></tr>
+<tr><td>4 网关与安全</td><td>单臂路由与 DHCP</td><td>跨 VLAN 互通，两台 PC 自动获取正确地址</td><td>☐</td></tr>
+<tr><td>4 网关与安全</td><td>ACL 与 NAT</td><td>访客被拒且计数增长；研发上网；外网可访问 NAT Server</td><td>☐</td></tr>
+<tr><td>5 综合实战</td><td>需求 R1–R5</td><td>表 7-3 全部八项验收通过</td><td>☐</td></tr>
+<tr><td>6 排错演练</td><td>故障注入与十问</td><td>八个故障能独立定位并修复；能按十问顺序排查陌生故障</td><td>☐</td></tr>
+<tr><td>6 排错演练</td><td>独立复现</td><td>不看手册 30 分钟内复现综合拓扑并通过验收</td><td>☐</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="chapter">
+<h1 id="app-c">附录 C 术语表</h1>
+<table>
+<caption>表 C-1 全书核心术语</caption>
+<thead>
+<tr><th>术语</th><th>全称 / 英文</th><th>一句话解释</th></tr>
+</thead>
+<tbody>
+<tr><td>ARP</td><td>Address Resolution Protocol</td><td>用广播询问、单播应答，把下一跳 IP 解析为 MAC 地址</td></tr>
+<tr><td>VLAN</td><td>Virtual LAN</td><td>在一台交换机上划分出的逻辑广播域，VLAN 间二层隔离</td></tr>
+<tr><td>802.1Q</td><td>IEEE 802.1Q</td><td>在以太网帧中插入 4 字节标签，用 12 位 VID 标识所属 VLAN</td></tr>
+<tr><td>Access 口</td><td>Access Port</td><td>只属于一个 VLAN 的端口，进出帧不带标签，用于连接终端</td></tr>
+<tr><td>Trunk 口</td><td>Trunk Port</td><td>可放行多个 VLAN 的端口，用标签区分 VLAN，用于设备互联</td></tr>
+<tr><td>PVID</td><td>Port VLAN ID</td><td>端口默认 VLAN，给进入端口的无标签帧打上标签</td></tr>
+<tr><td>STP</td><td>Spanning Tree Protocol</td><td>逻辑阻塞冗余端口，把环形二层拓扑剪成无环的树</td></tr>
+<tr><td>Eth-Trunk</td><td>Ethernet Trunk / 链路聚合</td><td>把多条物理链路捆绑成一条逻辑链路，实现带宽叠加与冗余</td></tr>
+<tr><td>网关</td><td>Gateway / 默认网关</td><td>主机访问非本网段地址时的默认出口，通常是本网段路由器接口</td></tr>
+<tr><td>最长匹配</td><td>Longest Prefix Match</td><td>多条路由都匹配时，选择前缀最长的那一条</td></tr>
+<tr><td>OSPF</td><td>Open Shortest Path First</td><td>链路状态路由协议，邻居建立到 Full 后各自计算最短路径树</td></tr>
+<tr><td>DR / BDR</td><td>Designated / Backup Router</td><td>OSPF 广播网络中选举的指定路由器与备份指定路由器</td></tr>
+<tr><td>单臂路由</td><td>Router-on-a-Stick</td><td>路由器用一个物理口上的多个子接口充当多个 VLAN 的网关</td></tr>
+<tr><td>Vlanif</td><td>VLAN Interface</td><td>三层交换机上对应某个 VLAN 的虚接口，可作为该 VLAN 的网关</td></tr>
+<tr><td>DHCP</td><td>Dynamic Host Configuration Protocol</td><td>自动为主机分配地址、掩码、网关与 DNS 的协议</td></tr>
+<tr><td>ACL</td><td>Access Control List</td><td>按顺序匹配报文的规则列表，命中即执行 permit 或 deny</td></tr>
+<tr><td>NAT</td><td>Network Address Translation</td><td>在出口处转换源或目的地址，让私网可访问公网或对外发布服务</td></tr>
+<tr><td>Easy IP</td><td>NAT 的一种形态</td><td>用出口接口的公网地址做一对多的源地址转换，无需地址池</td></tr>
+<tr><td>NAT Server</td><td>NAT 的静态映射形态</td><td>把公网地址端口固定映射到内网服务器端口，用于对外发布服务</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="end-note">本手册按"每阶段一个必做实验"编写，命令基于 eNSP 的 AR2220 与 S5700、VRP 命令体系；实验中的时间数值、TTL 初值与命令回显格式可能随 eNSP 或设备版本略有差异，以设备实际输出为准。</p>
+</section>
+</body>
+</html>

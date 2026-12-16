@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>华为 eNSP 命令记忆卡：视图·五张表·五件套</title>
+<style>
+:root {
+  --ff-body: "Microsoft YaHei", "PingFang SC", sans-serif;
+  --ff-heading: "Microsoft YaHei", "SimHei", sans-serif;
+  --ff-mono: "Consolas", "Courier New", monospace;
+  --color-primary: #2F4F7F;
+  --color-accent: #0B7285;
+  --color-text: #1F2328;
+  --color-muted: #5B6570;
+  --color-border: #D5DBE3;
+  --color-code-bg: #F3F5F8;
+  --color-table-head: #E8EEF5;
+  --color-table-zebra: #F7F9FC;
+  --color-callout-bg: #EEF3F8;
+  --fs-body: 7.8pt;
+  --fs-table: 7.4pt;
+  --fs-code-inline: 6.8pt;
+  --fs-h2: 10pt;
+  --fs-title: 15.5pt;
+  --fs-sub: 8pt;
+  --fs-small: 7.5pt;
+  --lh-body: 1.45;
+  --lh-table: 1.3;
+}
+@page {
+  size: A4 portrait;
+  margin: 0.8cm 1.0cm 0.62cm 1.0cm;
+}
+body {
+  width: 19cm;
+  margin: 0 auto;
+  background: #FFFFFF;
+  color: var(--color-text);
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.memo-head {
+  border-bottom: 1.4pt solid var(--color-primary);
+  padding-bottom: 2.5pt;
+  margin-bottom: 3pt;
+}
+p.memo-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-title);
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.15;
+  text-indent: 0;
+  text-align: left;
+  margin: 0 0 1.5pt 0;
+}
+p.memo-sub {
+  font-family: var(--ff-body);
+  font-size: var(--fs-sub);
+  color: var(--color-muted);
+  line-height: 1.35;
+  text-indent: 0;
+  text-align: left;
+  margin: 0;
+}
+h2.sec {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.25;
+  text-align: left;
+  text-indent: 0;
+  margin: 3.4pt 0 1.1pt 0;
+  padding-bottom: 1.2pt;
+  border-bottom: 0.5pt solid var(--color-border);
+}
+h2.sec span.tag {
+  font-family: var(--ff-mono);
+  font-size: 8.2pt;
+  color: var(--color-accent);
+  margin-right: 4pt;
+}
+p.note {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-text);
+  line-height: 1.42;
+  text-indent: 0;
+  text-align: left;
+  background: var(--color-callout-bg);
+  border-left: 2pt solid var(--color-accent);
+  padding: 1.2pt 5pt;
+  margin: 1.8pt 0 0 0;
+}
+p.foot {
+  font-family: var(--ff-body);
+  font-size: 6.8pt;
+  color: var(--color-muted);
+  line-height: 1.38;
+  text-indent: 0;
+  text-align: left;
+  margin: 2pt 0 0 0;
+  padding-top: 0.6pt;
+  border-top: 0.5pt solid var(--color-border);
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 0;
+  font-family: var(--ff-body);
+  font-size: var(--fs-table);
+  color: var(--color-text);
+}
+th {
+  font-family: var(--ff-body);
+  font-size: var(--fs-table);
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-table-head);
+  border: 0.5pt solid var(--color-border);
+  padding: 0.7pt 3.5pt;
+  text-align: left;
+  line-height: var(--lh-table);
+  vertical-align: middle;
+}
+td {
+  font-family: var(--ff-body);
+  font-size: var(--fs-table);
+  font-weight: 400;
+  color: var(--color-text);
+  border: 0.5pt solid var(--color-border);
+  padding: 0.7pt 3.5pt;
+  text-align: left;
+  line-height: var(--lh-table);
+  vertical-align: middle;
+  text-indent: 0;
+}
+tr.alt td {
+  background: var(--color-table-zebra);
+}
+td.k {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+code {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-code-inline);
+  color: #1F2A37;
+  background: var(--color-code-bg);
+  border-radius: 1.5pt;
+  padding: 0 1pt;
+}
+td.dash {
+  text-align: center;
+  color: var(--color-muted);
+}
+p.tip {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-text);
+  line-height: 1.45;
+  text-indent: 0;
+  text-align: left;
+  margin: 0 0 0.5pt 0;
+}
+p.tip b {
+  color: var(--color-primary);
+}
+</style>
+
+<style id="web-view-overrides">
+html { background: #eef2f7; -webkit-text-size-adjust: 100%; }
+@media screen {
+  body {
+    margin: 22px auto;
+    padding: 18px 20px 14px;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(16, 32, 56, .05), 0 16px 48px rgba(16, 32, 56, .10);
+  }
+}
+@media screen and (max-width: 820px) {
+  body { width: auto; margin: 10px; padding: 12px 10px; }
+  table { display: block; overflow-x: auto; }
+}
+
+/* ---- site navigation (web viewing only) ---- */
+.back-home {
+  position: fixed; top: 16px; right: 18px; z-index: 9999;
+  font: 500 13px/1 "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #2F4F7F; background: #fff; border: 1px solid #cfd8e3;
+  padding: 9px 14px; border-radius: 999px; text-decoration: none;
+  box-shadow: 0 4px 14px rgba(16, 32, 56, .14);
+}
+.back-home:hover { background: #EEF3F8; border-color: #2F4F7F; }
+@media print { .back-home { display: none !important; } }
+</style>
+</head>
+<body>
+<a class="back-home" href="../index.html">← 资料库首页</a>
+
+<div class="memo-head">
+  <p class="memo-title">华为 eNSP 命令记忆卡</p>
+  <p class="memo-sub">视图阶梯 · 五张表 · 五件套 —— 贴桌边一页：先看提示符（在哪敲），再查表（改什么），最后套五件套（按什么顺序）</p>
+</div>
+
+<h2 class="sec"><span class="tag">01</span>视图：命令在哪敲，比命令本身更常考</h2>
+<table>
+<colgroup><col style="width:29%"><col style="width:20%"><col style="width:51%"></colgroup>
+<thead>
+<tr><th>提示符（括号 = 视图）</th><th>进入方式</th><th>这一层能做什么（记 3 个就够）</th></tr>
+</thead>
+<tbody>
+<tr><td><code>&lt;Huawei&gt;</code>　用户视图</td><td>登录后默认在此</td><td><code>display</code>、<code>save</code>、<code>ping</code>、<code>tracert</code>、<code>reboot</code></td></tr>
+<tr class="alt"><td><code>[Huawei]</code>　系统视图</td><td><code>system-view</code></td><td><code>sysname SW1</code>、<code>vlan 10</code>、<code>acl 2000</code>、<code>ospf 1</code>、<code>ip route-static</code></td></tr>
+<tr><td><code>[Huawei-GigabitEthernet0/0/1]</code>　接口视图</td><td><code>interface GigabitEthernet 0/0/1</code></td><td><code>ip address 192.168.1.254 24</code>、<code>port link-type access</code>、<code>port default vlan 10</code>、<code>undo shutdown</code></td></tr>
+<tr class="alt"><td><code>[Huawei-vlan10]</code>　<code>[Huawei-ospf-1]</code>　<code>[Huawei-acl-basic-2000]</code>　对象视图</td><td><code>vlan 10</code> / <code>ospf 1</code> / <code>acl 2000</code>（与接口视图平级）</td><td>VLAN 视图：<code>port GE0/0/1</code>、<code>description</code>；OSPF 视图：<code>network</code>；ACL 视图：<code>rule</code></td></tr>
+</tbody>
+</table>
+<p class="note"><b>退出：</b><code>quit</code> 回上一级，<code>return</code> 或 Ctrl+Z 一步回用户视图。　<b>报错先看提示符：</b><code>Error: Unrecognized command found at '^' position.</code> 十次有九次是视图不对（或缩写没打全），不是拼写问题。</p>
+
+<h2 class="sec"><span class="tag">02</span>五张表：配置 = 改表，display = 查表，表头就是命令的词根</h2>
+<table>
+<colgroup><col style="width:8%"><col style="width:43%"><col style="width:22%"><col style="width:27%"></colgroup>
+<thead>
+<tr><th>表</th><th>写（配置命令）</th><th>读（display）</th><th>表头里看什么</th></tr>
+</thead>
+<tbody>
+<tr><td class="k">接口表</td><td><code>interface GigabitEthernet 0/0/1</code> → <code>ip address 192.168.1.254 24</code>、<code>undo shutdown</code></td><td><code>display ip interface brief</code></td><td>Physical、Protocol 是否 up；<code>*down</code> = 被 shutdown</td></tr>
+<tr class="alt"><td class="k">VLAN 表</td><td><code>vlan batch 10 20</code>；<code>port link-type access</code>｜<code>trunk</code>；<code>port default vlan 10</code>；<code>port trunk allow-pass vlan 10 20</code></td><td><code>display vlan</code>、<code>display port vlan</code></td><td>VID、Type、Status；端口 TG（带标签）/ UT；PVID</td></tr>
+<tr><td class="k">MAC 表</td><td>不用配，交换机自动学；只有 <code>mac-address static</code> 才手动绑</td><td><code>display mac-address</code></td><td>MAC、VLAN、Learned-From（哪个口学到）、Type = dynamic</td></tr>
+<tr class="alt"><td class="k">路由表</td><td><code>ip route-static 192.168.2.0 24 12.1.1.2</code>；OSPF：<code>ospf 1</code> + <code>area 0</code> + <code>network</code></td><td><code>display ip routing-table</code></td><td>Destination/Mask、Proto（Direct / Static / OSPF）、Pre、NextHop</td></tr>
+<tr><td class="k">策略表</td><td><code>acl 3000</code> + <code>rule 5 permit ip source ...</code>；<code>traffic-filter inbound acl 3000</code>；<code>nat outbound 2000</code></td><td><code>display acl 3000</code>、<code>display nat session all</code></td><td>permit / deny 与命中计数；NAT Session 转换前后地址</td></tr>
+</tbody>
+</table>
+
+<h2 class="sec"><span class="tag">03</span>五件套：任何技术都按这五格填，缺哪格补哪格</h2>
+<table>
+<colgroup><col style="width:8%"><col style="width:15%"><col style="width:21%"><col style="width:23%"><col style="width:18%"><col style="width:15%"></colgroup>
+<thead>
+<tr><th>技术</th><th>① 开功能</th><th>② 建对象</th><th>③ 进接口绑定 / 宣告</th><th>④ 放行</th><th>⑤ 验证</th></tr>
+</thead>
+<tbody>
+<tr><td class="k">VLAN</td><td class="dash">—</td><td><code>vlan batch 10 20</code></td><td><code>port link-type access</code> + <code>port default vlan 10</code></td><td><code>port link-type trunk</code> + <code>port trunk allow-pass vlan 10 20</code></td><td><code>display vlan</code></td></tr>
+<tr class="alt"><td class="k">OSPF</td><td><code>ospf 1 router-id 1.1.1.1</code></td><td><code>area 0</code></td><td><code>network 192.168.1.0 0.0.0.255</code></td><td class="dash">—</td><td><code>display ospf peer brief</code>（Full）</td></tr>
+<tr><td class="k">DHCP</td><td><code>dhcp enable</code></td><td><code>dhcp select interface</code>（或 <code>ip pool</code>）</td><td class="dash">—</td><td class="dash">—</td><td><code>display ip pool</code></td></tr>
+<tr class="alt"><td class="k">ACL</td><td class="dash">—</td><td><code>acl 3000</code> + <code>rule 5 permit ip source ...</code></td><td><code>traffic-filter inbound acl 3000</code></td><td class="dash">—</td><td><code>display acl 3000</code>（看计数）</td></tr>
+<tr><td class="k">NAT</td><td class="dash">—</td><td><code>acl 2000</code> + <code>rule 5 permit source ...</code></td><td><code>nat outbound 2000</code>；<code>nat server protocol tcp global current-interface 8080 inside 192.168.10.100 80</code></td><td class="dash">—</td><td><code>display nat session all</code></td></tr>
+</tbody>
+</table>
+
+<h2 class="sec"><span class="tag">04</span>词与动作：背的只有几十个词，命令本身交给 <code>?</code> 和 Tab</h2>
+<p class="tip"><b>固定词四类</b>　看 <code>display</code>（dis）　｜　设 名词直接当动词：<code>ip address</code>、<code>vlan 10</code>、<code>network</code>、<code>rule</code>　｜　撤 原命令前加 <code>undo</code>：<code>undo shutdown</code>、<code>undo port trunk allow-pass vlan 10</code>　｜　执行 <code>save</code>、<code>reset</code>、<code>ping</code></p>
+<p class="tip"><b>三个动作</b>　闭卷重敲：只看地址表把配置再敲一遍，卡住的那一句才值得记　｜　故意敲错：错视图敲命令、漏掩码、丢 <code>undo</code>，把报错看熟　｜　反读配置：<code>display current-configuration</code> 指任意一行，说它属于哪张表、删掉断什么、怎么撤</p>
+<p class="tip"><b>两个万能键</b>　当前视图敲 <code>?</code> 列命令，敲到一半敲 <code>?</code> 列参数，<code>Tab</code> 补全；先 <code>display</code> 看哪一列不对，再改那一列对应的命令，不靠回忆。</p>
+
+<p class="foot">适用：eNSP 的 AR2220 / S5700（VRP）。回显与默认值随版本略有差异，以设备实际输出为准。详版见《华为 eNSP 网络学习指南》与《交换机英文速查手册》。</p>
+
+</body>
+</html>
